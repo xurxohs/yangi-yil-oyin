@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yangi yil oʻyini — efir ekrani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;flex:none;transform-origin:center center}
+
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #0A84FF;outline-offset:4px}
+.gt{-webkit-background-clip:text;background-clip:text;color:transparent}
+.cf{-webkit-box-reflect:below 14px linear-gradient(transparent 64%,rgba(255,255,255,.2))}
+.cfcard{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s ease,filter .7s ease}
+.tr{transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.win{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 27%,#000 73%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 27%,#000 73%,transparent)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cyl{transition-property:transform;transition-timing-function:cubic-bezier(.12,.72,.08,1)}
+.loop{animation:loop .55s linear infinite}
+@keyframes loop{from{transform:translateZ(-280px) rotateX(0deg)}to{transform:translateZ(-280px) rotateX(-360deg)}}
+.lock{animation:lock .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lock{from{transform:scale(1.35);filter:blur(10px);opacity:0}to{transform:none;filter:none;opacity:1}}
+.blurin{animation:blurin 1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes blurin{from{filter:blur(22px);opacity:0;transform:translateY(28px)}to{filter:none;opacity:1;transform:none}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.edge{background:conic-gradient(from var(--a),#0A84FF,#5E5CE6,#BF5AF2,#FF375F,#FF9F0A,#FFD60A,#64D2FF,#0A84FF);animation:edge 3s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@keyframes edge{to{--a:360deg}}
+.rows{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+@media (prefers-reduced-motion:reduce){.loop,.lock,.blurin,.edge{animation:none}.cyl{transition:none;visibility:hidden}.tr,.cfcard{transition:none}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+<!-- Preact (MIT) и htm (Apache-2.0) встроены, чтобы экран работал без сети -->
+<script>!function(n){"function"==typeof define&&define.amd?define(n):n()}(function(){var n,t,e,i,r,o,f,u,c,a,s,h,l,p,y,d,v,_="http://www.w3.org/2000/svg",w="http://www.w3.org/1999/xhtml",m=null,g=void 0,b={},k=[],x=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,C=Array.isArray;function M(n,t){for(var e in t)n[e]=t[e];return n}function S(n){n&&n.parentNode&&n.parentNode.removeChild(n)}function $(t,e,i){var r,o,f,u={};for(f in e)"key"==f?r=e[f]:"ref"==f?o=e[f]:u[f]=e[f];if(arguments.length>2&&(u.children=arguments.length>3?n.call(arguments,2):i),"function"==typeof t&&t.defaultProps!=m)for(f in t.defaultProps)u[f]===g&&(u[f]=t.defaultProps[f]);return A(t,u,r,o,m)}function A(n,i,r,o,f){var u={type:n,props:i,key:r,ref:o,__k:m,__:m,__b:0,__e:m,__c:m,constructor:g,__v:f==m?++e:f,__i:-1,__u:0};return f==m&&t.vnode!=m&&t.vnode(u),u}function I(n){return n.children}function P(n,t){this.props=n,this.context=t}function E(n,t){if(t==m)return n.__?E(n.__,n.__i+1):m;for(var e;t<n.__k.length;t++)if((e=n.__k[t])!=m&&e.__e!=m)return e.__e;return"function"==typeof n.type?E(n):m}function F(n){if(n.__P&&n.__d){var e=n.__v,i=e.__e,r=[],o=[],f=M({},e);f.__v=e.__v+1,t.vnode&&t.vnode(f),B(n.__P,f,e,n.__n,n.__P.namespaceURI,32&e.__u?[i]:m,r,i==m?E(e):i,!!(32&e.__u),o),f.__v=e.__v,f.__.__k[f.__i]=f,G(r,f,o),e.__e=e.__=null,f.__e!=i&&H(f)}}function H(n){if((n=n.__)!=m&&n.__c!=m)return n.__e=n.__c.base=m,n.__k.some(function(t){if(t!=m&&t.__e!=m)return n.__e=n.__c.base=t.__e}),H(n)}function L(n){(!n.__d&&(n.__d=!0)&&r.push(n)&&!T.__r++||o!=t.debounceRendering)&&((o=t.debounceRendering)||f)(T)}function T(){try{for(var n,t=1;r.length;)r.length>t&&r.sort(u),n=r.shift(),t=r.length,F(n)}finally{r.length=T.__r=0}}function j(n,t,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_=i&&i.__k||k,w=t.length;for(c=O(e,t,_,c,w),h=0;h<w;h++)(p=e.__k[h])!=m&&(l=-1!=p.__i&&_[p.__i]||b,p.__i=h,v=B(n,p,l,r,o,f,u,c,a,s),y=p.__e,p.ref&&l.ref!=p.ref&&(l.ref&&Q(l.ref,m,p),s.push(p.ref,p.__c||y,p)),d==m&&y!=m&&(d=y),4&p.__u?(c=V(p,c,n),l.__e&&(l.__e=m)):"function"==typeof p.type&&v!==g?c=v:y&&(c=y.nextSibling),p.__u&=-7);return e.__e=d,c}function O(n,t,e,i,r){var o,f,u,c,a,s=e.length,h=s,l=0;for(n.__k=new Array(r),o=0;o<r;o++)(f=t[o])!=m&&"boolean"!=typeof f&&"function"!=typeof f?("string"==typeof f||"number"==typeof f||"bigint"==typeof f||f.constructor==String?f=n.__k[o]=A(m,f,m,m,m):C(f)?f=n.__k[o]=A(I,{children:f},m,m,m):f.constructor===g&&f.__b>0?f=n.__k[o]=A(f.type,f.props,f.key,f.ref?f.ref:m,f.__v):n.__k[o]=f,c=o+l,f.__=n,f.__b=n.__b+1,a=f.__i=z(f,e,c,h),u=m,-1!=a&&(h--,(u=e[a])&&(u.__u|=2)),u==m||u.__v==m?(-1==a&&(r>s?l--:r<s&&l++),"function"!=typeof f.type&&(f.__u|=4)):a!=c&&(a==c-1?l--:a==c+1?l++:(a>c?l--:l++,f.__u|=4))):n.__k[o]=m;if(h)for(o=0;o<s;o++)(u=e[o])!=m&&0==(2&u.__u)&&(u.__e==i&&(i=E(u)),U(u,u));return i}function V(n,t,e){var i,r;if("function"==typeof n.type){for(i=n.__k,r=0;i&&r<i.length;r++)i[r]&&(i[r].__=n,t=V(i[r],t,e));return t}n.__e!=t&&(t&&n.type&&!t.parentNode&&(t=E(n)),t=e.insertBefore(n.__e,t||m));do{t=t&&t.nextSibling}while(t!=m&&8==t.nodeType);return t}function z(n,t,e,i){var r,o,f,u=n.key,c=n.type,a=t[e],s=a!=m&&0==(2&a.__u);if(a===m&&null==u||s&&u==a.key&&c==a.type)return e;if(i>(s?1:0))for(r=e-1,o=e+1;r>=0||o<t.length;)if((a=t[f=r>=0?r--:o++])!=m&&0==(2&a.__u)&&u==a.key&&c==a.type)return f;return-1}function N(n,t,e){"-"==t[0]?n.setProperty(t,e==m?"":e):n[t]=e==m?"":"number"!=typeof e||x.test(t)?e:e+"px"}function R(n,t,e,i,r){var o,f;n:if("style"==t)if("string"==typeof e)n.style.cssText=e;else{if("string"==typeof i&&(n.style.cssText=i=""),i)for(t in i)e&&t in e||N(n.style,t,"");if(e)for(t in e)i&&e[t]==i[t]||N(n.style,t,e[t])}else if("o"==t[0]&&"n"==t[1])o=t!=(t=t.replace(h,"$1")),f=t.toLowerCase(),t=f in n||"onFocusOut"==t||"onFocusIn"==t?f.slice(2):t.slice(2),n.l||(n.l={}),n.l[t+o]=e,e?i?e[s]=i[s]:(e[s]=l,n.addEventListener(t,o?y:p,o)):n.removeEventListener(t,o?y:p,o);else{if(r==_)t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if("width"!=t&&"height"!=t&&"href"!=t&&"list"!=t&&"form"!=t&&"tabIndex"!=t&&"download"!=t&&"rowSpan"!=t&&"colSpan"!=t&&"role"!=t&&"popover"!=t&&t in n)try{n[t]=e==m?"":e;break n}catch(n){}"function"==typeof e||(e==m||!1===e&&"-"!=t[4]?n.removeAttribute(t):n.setAttribute(t,"popover"==t&&1==e?"":e))}}function q(n){return function(e){if(this.l){var i=this.l[e.type+n];if(e[a]==m)e[a]=l++;else if(e[a]<i[s])return;return i(t.event?t.event(e):e)}}}function B(n,e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,_,w,b,x,$,A,F,H,L,T,O=e.type;if(e.constructor!==g)return m;128&i.__u&&(a=!!(32&i.__u),f=[c=e.__e=i.__e]),(h=t.__b)&&h(e);n:if("function"==typeof O){l=u.length;try{if(b=e.props,x=O.prototype&&O.prototype.render,$=(h=O.contextType)&&r[h.__c],A=h?$?$.props.value:h.__:r,i.__c?w=(p=e.__c=i.__c).__=p.__E:(x?e.__c=p=new O(b,A):(e.__c=p=new P(b,A),p.constructor=O,p.render=W),$&&$.sub(p),p.state||(p.state={}),p.__n=r,y=p.__d=!0,p.__h=[],p._sb=[]),x&&p.__s==m&&(p.__s=p.state),x&&O.getDerivedStateFromProps!=m&&(p.__s==p.state&&(p.__s=M({},p.__s)),M(p.__s,O.getDerivedStateFromProps(b,p.__s))),d=p.props,v=p.state,p.__v=e,y)x&&O.getDerivedStateFromProps==m&&p.componentWillMount!=m&&p.componentWillMount(),x&&p.componentDidMount!=m&&p.__h.push(p.componentDidMount);else{if(x&&O.getDerivedStateFromProps==m&&b!==d&&p.componentWillReceiveProps!=m&&p.componentWillReceiveProps(b,A),e.__v==i.__v||!p.__e&&p.shouldComponentUpdate!=m&&!1===p.shouldComponentUpdate(b,p.__s,A)){e.__v!=i.__v&&(p.props=b,p.state=p.__s,p.__d=!1),e.__e=i.__e,e.__k=i.__k,e.__k.some(function(n){n&&(n.__=e)}),k.push.apply(p.__h,p._sb),p._sb=[],p.__h.length&&u.push(p),c=E(i);break n}p.componentWillUpdate!=m&&p.componentWillUpdate(b,p.__s,A),x&&p.componentDidUpdate!=m&&p.__h.push(function(){p.componentDidUpdate(d,v,_)})}if(p.context=A,p.props=b,p.__P=n,p.__e=!1,F=t.__r,H=0,x)p.state=p.__s,p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),k.push.apply(p.__h,p._sb),p._sb=[];else do{p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),p.state=p.__s}while(p.__d&&++H<25);p.state=p.__s,p.getChildContext!=m&&(r=M(M({},r),p.getChildContext())),x&&!y&&p.getSnapshotBeforeUpdate!=m&&(_=p.getSnapshotBeforeUpdate(d,v)),L=h!=m&&h.type===I&&h.key==m?J(h.props.children):h,c=j(n,C(L)?L:[L],e,i,r,o,f,u,c,a,s),p.base=e.__e,e.__u&=-161,p.__h.length&&u.push(p),w&&(p.__E=p.__=m)}catch(n){if(u.length=l,e.__v=m,a||f!=m){if(n.then){for(e.__u|=a?160:128;c&&8==c.nodeType&&c.nextSibling;)c=c.nextSibling;f!=m&&(f[f.indexOf(c)]=m),e.__e=c}else if(f!=m)for(T=f.length;T--;)S(f[T])}else e.__e=i.__e;e.__k==m&&(e.__k=i.__k||[]),n.then||D(e),t.__e(n,e,i)}}else f==m&&e.__v==i.__v?(e.__k=i.__k,e.__e=i.__e):c=e.__e=K(i.__e,e,i,r,o,f,u,a,s);return(h=t.diffed)&&h(e),128&e.__u?void 0:c}function D(n){n&&(n.__c&&(n.__c.__e=!0),n.__k&&n.__k.some(D))}function G(n,e,i){for(var r=0;r<i.length;r++)Q(i[r],i[++r],i[++r]);t.__c&&t.__c(e,n),n.some(function(e){try{n=e.__h,e.__h=[],n.some(function(n){n.call(e)})}catch(n){t.__e(n,e.__v)}})}function J(n){return"object"!=typeof n||n==m||n.__b>0?n:C(n)?n.map(J):n.constructor!==g?null:M({},n)}function K(e,i,r,o,f,u,c,a,s){var h,l,p,y,d,v,k,x=r.props||b,M=i.props,$=i.type;if("svg"==$?f=_:"math"==$?f="http://www.w3.org/1998/Math/MathML":f||(f=w),u!=m)for(h=0;h<u.length;h++)if((d=u[h])&&"setAttribute"in d==!!$&&($?d.localName==$:3==d.nodeType)){e=d,u[h]=m;break}if(e==m){if($==m)return document.createTextNode(M);e=document.createElementNS(f,$,M.is&&M),a&&(t.__m&&t.__m(i,u),a=!1),u=m}if($==m)x===M||a&&e.data==M||(e.data=M);else{if(u="textarea"==$&&M.defaultValue!=m?m:u&&n.call(e.childNodes),!a&&u!=m)for(x={},h=0;h<e.attributes.length;h++)x[(d=e.attributes[h]).name]=d.value;for(h in x)d=x[h],"dangerouslySetInnerHTML"==h?p=d:"children"==h||h in M||"value"==h&&"defaultValue"in M||"checked"==h&&"defaultChecked"in M||R(e,h,m,d,f);for(h in M)d=M[h],"children"==h?y=d:"dangerouslySetInnerHTML"==h?l=d:"value"==h?v=d:"checked"==h?k=d:a&&"function"!=typeof d||x[h]===d||R(e,h,d,x[h],f);if(l)a||p&&(l.__html==p.__html||l.__html==e.innerHTML)||(e.innerHTML=l.__html),i.__k=[];else if(p&&(e.innerHTML=""),j("template"==i.type?e.content:e,C(y)?y:[y],i,r,o,"foreignObject"==$?w:f,u,c,u?u[0]:r.__k&&E(r,0),a,s),u!=m)for(h=u.length;h--;)S(u[h]);a&&"textarea"!=$||(h="value","progress"==$&&v==m?e.removeAttribute("value"):v!=g&&(v!==e[h]||"progress"==$&&!v||"option"==$&&v!=x[h])&&R(e,h,v,x[h],f),h="checked",k!=g&&k!=e[h]&&R(e,h,k,x[h],f))}return e}function Q(n,e,i){try{if("function"==typeof n){var r="function"==typeof n.__u;r&&n.__u(),r&&e==m||(n.__u=n(e))}else n.current=e}catch(n){t.__e(n,i)}}function U(n,e,i){var r,o;if(t.unmount&&t.unmount(n),(r=n.ref)&&(r.current&&r.current!=n.__e||Q(r,m,e)),(r=n.__c)!=m){if(r.componentWillUnmount)try{r.componentWillUnmount()}catch(n){t.__e(n,e)}r.base=r.__P=r.__n=m}if(r=n.__k)for(o=0;o<r.length;o++)r[o]&&U(r[o],e,i||"function"!=typeof n.type);i||S(n.__e),n.__c=n.__=n.__e=g}function W(n,t,e){return this.constructor(n,e)}function X(e,i,r){var o,f,u,c;i==document&&(i=document.documentElement),t.__&&t.__(e,i),f=(o="function"==typeof r)?m:r&&r.__k||i.__k,u=[],c=[],B(i,e=(!o&&r||i).__k=$(I,m,[e]),f||b,b,i.namespaceURI,!o&&r?[r]:f?m:i.firstChild?n.call(i.childNodes):m,u,!o&&r?r:f?f.__e:i.firstChild,o,c),G(u,e,c),e.props.children=m}n=k.slice,t={__e:function(n,t,e,i){for(var r,o,f;t=t.__;)if((r=t.__c)&&!r.__)try{if((o=r.constructor)&&o.getDerivedStateFromError!=m&&(r.setState(o.getDerivedStateFromError(n)),f=r.__d),r.componentDidCatch!=m&&(r.componentDidCatch(n,i||{}),f=r.__d),f)return r.__E=r}catch(t){n=t}throw n}},e=0,i=function(n){return n!=m&&n.constructor===g},P.prototype.setState=function(n,t){var e;e=this.__s!=m&&this.__s!=this.state?this.__s:this.__s=M({},this.state),"function"==typeof n&&(n=n(M({},e),this.props)),n&&M(e,n),n!=m&&this.__v&&(t&&this._sb.push(t),L(this))},P.prototype.forceUpdate=function(n){this.__v&&(this.__e=!0,n&&this.__h.push(n),L(this))},P.prototype.render=I,r=[],f="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,u=function(n,t){return n.__v.__b-t.__v.__b},T.__r=0,c=Math.random().toString(8),a="__d"+c,s="__a"+c,h=/(PointerCapture)$|Capture$/i,l=0,p=q(!1),y=q(!0),d=0,v={__proto__:null,render:X,hydrate:function n(t,e){X(t,e,n)},createElement:$,h:$,Fragment:I,createRef:function(){return{current:m}},isValidElement:i,Component:P,cloneElement:function(t,e,i){var r,o,f,u,c=M({},t.props);for(f in t.type&&t.type.defaultProps&&(u=t.type.defaultProps),e)"key"==f?r=e[f]:"ref"==f?o=e[f]:c[f]=e[f]===g&&u!=g?u[f]:e[f];return arguments.length>2&&(c.children=arguments.length>3?n.call(arguments,2):i),A(t.type,c,r||t.key,o||t.ref,m)},createContext:function(n){function t(n){var e,i;return this.getChildContext||(e=new Set,(i={})[t.__c]=this,this.getChildContext=function(){return i},this.componentWillUnmount=function(){e=m},this.shouldComponentUpdate=function(n){this.props.value!=n.value&&e.forEach(function(n){n.__e=!0,L(n)})},this.sub=function(n){e.add(n);var t=n.componentWillUnmount;n.componentWillUnmount=function(){e&&e.delete(n),t&&t.call(n)}}),n.children}return t.__c="__cC"+d++,t.__=n,t.Provider=t.__l=(t.Consumer=function(n,t){return n.children(t)}).contextType=t,t},toChildArray:function n(t,e){return e=e||[],t==m||"boolean"==typeof t||(C(t)?t.some(function(t){n(t,e)}):e.push(t)),e},options:t},typeof module<"u"?module.exports=v:self.preact=v});
+//# sourceMappingURL=preact.min.umd.js.map</script>
+<script>!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.htm=e()}(this,function(){var n=function(e,t,u,s){var r;t[0]=0;for(var p=1;p<t.length;p++){var h=t[p++],o=t[p]?(t[0]|=h?1:2,u[t[p++]]):t[++p];3===h?s[0]=o:4===h?s[1]=Object.assign(s[1]||{},o):5===h?(s[1]=s[1]||{})[t[++p]]=o:6===h?s[1][t[++p]]+=o+"":h?(r=e.apply(o,n(e,o,u,["",null])),s.push(r),o[0]?t[0]|=2:(t[p-2]=0,t[p]=r)):s.push(o)}return s},e=new Map;return function(t){var u=e.get(this);return u||(u=new Map,e.set(this,u)),(u=n(this,u.get(t)||(u.set(t,u=function(n){for(var e,t,u=1,s="",r="",p=[0],h=function(n){1===u&&(n||(s=s.replace(/^\s*\n\s*|\s*\n\s*$/g,"")))?p.push(0,n,s):3===u&&(n||s)?(p.push(3,n,s),u=2):2===u&&"..."===s&&n?p.push(4,n,0):2===u&&s&&!n?p.push(5,0,!0,s):u>=5&&((s||!n&&5===u)&&(p.push(u,0,s,t),u=6),n&&(p.push(u,n,0,t),u=6)),s=""},o=0;o<n.length;o++){o&&(1===u&&h(),h(o));for(var f=0;f<n[o].length;f++)e=n[o][f],1===u?"<"===e?(h(),p=[p],u=3):s+=e:4===u?"--"===s&&">"===e?(u=1,s=""):s=e+s[0]:r?e===r?r="":s+=e:'"'===e||"'"===e?r=e:">"===e?(h(),u=1):u&&("="===e?(u=5,t=s,s=""):"/"===e&&(u<5||">"===n[o][f+1])?(h(),3===u&&(p=p[0]),u=p,(p=p[0]).push(2,0,u),u=0):" "===e||"\t"===e||"\n"===e||"\r"===e?(h(),u=2):s+=e),3===u&&"!--"===s&&(u=4,p=p[0])}return h(),p}(t)),u),arguments,[])).length>1?u:u[0]}});</script>
+<script>
+'use strict';
+const { h, render, Component } = preact;
+const html = htm.bind(h);
+
+// Настройки. Их можно менять в адресе: ?reveal=0.8&finale=1.5&pool=40000&demo=0
+const query = new URLSearchParams(location.search);
+const CONFIG = {
+  revealSeconds: Number(query.get('reveal')) || 1.1, // пауза между остановками барабанов, сек
+  poolSize: Number(query.get('pool')) || 48213,       // сколько билетов участвует
+  finaleSpeed: Number(query.get('finale')) || 1,      // скорость финальной анимации
+  finaleDemo: query.get('demo') !== '0'                // добирать финал до 30 демо-победителей
+};
+
+// Apple-версия экрана розыгрыша. Демо-данные; в рабочей версии билеты грузятся из CSV/API.
+const ALPHA = '23456789ACDEFGHJKMNPRTUVWXYZ'; // без 0/O, 1/I/L, 8/B, 5/S, Q
+const R = 280; // радиус барабана: 12 граней по 30°, высота грани 150px
+const PRIZES = [
+  { id: 'gold', name: 'Tilla taqinchoq', qty: 10, glow: '#FF9F0A', grad: 'linear-gradient(100deg,#FFF4CC 0%,#FFC24A 45%,#FF9F0A 100%)', stops: ['#FFF4CC', '#FFC24A', '#FF9F0A'] },
+  { id: 'tv', name: 'Televizor', qty: 7, glow: '#0A84FF', grad: 'linear-gradient(100deg,#9BE7FF 0%,#0A84FF 52%,#7D7AFF 100%)', stops: ['#9BE7FF', '#0A84FF', '#7D7AFF'] },
+  { id: 'fridge', name: 'Sovutkich', qty: 7, glow: '#8FA3BF', grad: 'linear-gradient(100deg,#FFFFFF 0%,#D5DEEA 50%,#8FA3BF 100%)', stops: ['#FFFFFF', '#D5DEEA', '#8FA3BF'] },
+  { id: 'washer', name: 'Kir yuvish mashinasi', qty: 3, glow: '#30D5C8', grad: 'linear-gradient(100deg,#B5FFF1 0%,#30D5C8 50%,#0A84FF 100%)', stops: ['#B5FFF1', '#30D5C8', '#0A84FF'] },
+  { id: 'vacuum', name: 'Changyutgich', qty: 3, glow: '#BF5AF2', grad: 'linear-gradient(100deg,#FFB3CB 0%,#FF375F 45%,#BF5AF2 100%)', stops: ['#FFB3CB', '#FF375F', '#BF5AF2'] }
+];
+const WHITE = 'linear-gradient(100deg,#FFFFFF 0%,#F5F5F7 50%,#C7C7CC 100%)';
+const FIRST_M = ['Baxrom', 'Sardor', 'Jasur', 'Otabek', 'Dilshod', 'Bekzod', 'Javohir', 'Aziz', 'Shoxrux', 'Ulugʻbek', 'Akmal', 'Rustam', 'Farrux', 'Sanjar'];
+const FIRST_F = ['Nasiba', 'Dilnoza', 'Gulnora', 'Madina', 'Malika', 'Shahnoza', 'Zarina', 'Feruza', 'Nilufar', 'Kamola', 'Mohira', 'Sevara'];
+const LAST = ['Karimov', 'Rahimov', 'Tursunov', 'Yusupov', 'Ergashev', 'Nazarov', 'Saidov', 'Xolmatov', 'Abdullayev', 'Qodirov', 'Mirzayev', 'Sobirov', 'Joʻrayev', 'Hamidov'];
+// Филиал → индекс вилоята в REGIONS (финал раскладывает победителей по регионам)
+const BRANCH = [['Qoʻqon', 10], ['Namangan', 7], ['Samarqand', 5], ['Buxoro', 4], ['Xiva', 0], ['Termiz', 9], ['Angren', 3], ['Andijon', 11], ['Fargʻona', 10], ['Jizzax', 2], ['Guliston', 6], ['Qarshi', 8], ['Navoiy', 1], ['Chirchiq', 3], ['Urganch', 0], ['Margʻilon', 10], ['Shahrisabz', 8], ['Denov', 9]];
+const KEY = 'yangi-yil-apple-v1';
+const TOTAL = PRIZES.reduce((a, p) => a + p.qty, 0);
+
+// Честный случайный индекс: crypto + отбрасывание, чтобы не было перекоса по модулю
+function cryptoInt(n) {
+  const lim = Math.floor(4294967296 / n) * n;
+  const a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while (a[0] >= lim);
+  return a[0] % n;
+}
+// Детерминированный генератор только для демо-данных на старте
+function seeded(a) {
+  return (n) => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return Math.floor((((t ^ (t >>> 14)) >>> 0) / 4294967296) * n);
+  };
+}
+function makePerson(rand, used) {
+  let code;
+  do { code = Array.from({ length: 5 }, () => ALPHA[rand(ALPHA.length)]).join(''); } while (used.has(code));
+  used.add(code);
+  const female = rand(2) === 1;
+  const first = female ? FIRST_F[rand(FIRST_F.length)] : FIRST_M[rand(FIRST_M.length)];
+  const last = LAST[rand(LAST.length)] + (female ? 'a' : '');
+  const tail = String(rand(10000)).padStart(4, '0');
+  const b = BRANCH[rand(BRANCH.length)];
+  return { code, name: last + ' ' + first, phone: '+998 •• ••• ' + tail.slice(0, 2) + ' ' + tail.slice(2), branch: b[0] + ' filiali', region: b[1] };
+}
+function regionOf(w) {
+  if (typeof w.region === 'number') return w.region;
+  const b = BRANCH.find((x) => x[0] + ' filiali' === w.branch);
+  return b ? b[1] : w.code.charCodeAt(0) % 12;
+}
+function seedWinners() {
+  const rand = seeded(2027);
+  const used = new Set();
+  const count = {};
+  return ['washer', 'washer', 'washer', 'vacuum', 'vacuum', 'vacuum', 'tv', 'tv'].map((pid, i) => {
+    count[pid] = (count[pid] || 0) + 1;
+    return { ...makePerson(rand, used), prizeId: pid, ord: count[pid], drawNo: i + 1, revealed: true };
+  });
+}
+// ---------- Финал: 40 000 демо-билетов на 12 вилоятов (сгенерированы только для анимации) ----------
+const REGIONS = [
+  { name: 'Xorazm', count: 3120 }, { name: 'Navoiy', count: 2760 }, { name: 'Jizzax', count: 2980 }, { name: 'Toshkent', count: 3540 },
+  { name: 'Buxoro', count: 3240 }, { name: 'Samarqand', count: 3840 }, { name: 'Sirdaryo', count: 2620 }, { name: 'Namangan', count: 3480 },
+  { name: 'Qashqadaryo', count: 3650 }, { name: 'Surxondaryo', count: 3380 }, { name: 'Fargʻona', count: 3790 }, { name: 'Andijon', count: 3600 }
+];
+const GRAYS = ['#232327', '#2E2E33', '#3A3A40', '#47474E'];
+const WHITE_STOPS = ['#FFFFFF', '#E8E8ED', '#AEAEB2'];
+const AI_STOPS = ['#0A84FF', '#BF5AF2', '#FF375F', '#FF9F0A'];
+const FONT = 'Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+const ease4 = (x) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2);
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const smooth = (a, b, x) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function gradFill(ctx, stops, x0, x1) { const g = ctx.createLinearGradient(x0, 0, x1, 0); stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c)); return g; }
+
+let FIELD = null;
+function buildField() {
+  if (FIELD) return FIELD;
+  const rand = seeded(40000);
+  const N = 40000, xs = new Float32Array(N), ys = new Float32Array(N), lv = new Uint8Array(N);
+  const blocks = [];
+  let k = 0;
+  REGIONS.forEach((reg, ri) => {
+    // Сетка 4×3, у каждого вилоята 80×48 мест; занято столько, сколько у него билетов
+    const x0 = 100 + (ri % 4) * 440, y0 = 240 + Math.floor(ri / 4) * 284;
+    const idx = Array.from({ length: 3840 }, (_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = rand(i + 1); const tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp; }
+    const chosen = idx.slice(0, reg.count).sort((a, b) => a - b);
+    blocks.push({ x0, y0, w: 400, h: 240, cx: x0 + 200, cy: y0 + 120, start: k, count: reg.count });
+    chosen.forEach((ci) => { xs[k] = x0 + (ci % 80) * 5; ys[k] = y0 + Math.floor(ci / 80) * 5; lv[k] = rand(4); k++; });
+  });
+  const byLevel = [[], [], [], []];
+  for (let i = 0; i < N; i++) byLevel[lv[i]].push(i);
+  FIELD = { N, xs, ys, blocks, byLevel: byLevel.map((a) => Uint32Array.from(a)) };
+  return FIELD;
+}
+function glowSprite(hex) {
+  const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(128, 128) : document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  rg.addColorStop(0, rgba(hex, 0.95)); rg.addColorStop(0.22, rgba(hex, 0.45)); rg.addColorStop(1, rgba(hex, 0));
+  g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
+  return c;
+}
+function makeFinale(list, speed) {
+  const F = buildField();
+  const k = 1 / Math.max(0.4, speed || 1);
+  const T = { intro: 1.3 * k, light: 1.5 * k, lightDur: 2.2 * k, reg: 4.4 * k, zin: 1.0 * k, hold: 2.6 * k, zout: 0.85 * k };
+  const per = T.zin + T.hold + T.zout;
+  const rand = seeded(9001);
+  const byRegion = Array.from({ length: 12 }, () => []);
+  list.forEach((w) => byRegion[regionOf(w)].push(w));
+  const wins = [];
+  byRegion.forEach((ws, r) => {
+    const b = F.blocks[r], n = ws.length;
+    ws.forEach((w, j) => {
+      // Победители региона раскладываются по вертикальным полосам, чтобы карточки не налезали
+      const xa = b.x0 + (400 * j) / n + 26, xb = b.x0 + (400 * (j + 1)) / n - 26, ya = b.y0 + 70, yb = b.y0 + 170;
+      const cand = [];
+      for (let i = b.start; i < b.start + b.count; i++) { const x = F.xs[i], y = F.ys[i]; if (x >= xa && x <= xb && y >= ya && y <= yb) cand.push(i); }
+      const ci = cand.length ? cand[rand(cand.length)] : b.start + rand(b.count);
+      const p = PRIZES.find((q) => q.id === w.prizeId) || PRIZES[0];
+      wins.push({ x: F.xs[ci] + 1.8, y: F.ys[ci] + 1.8, region: r, j, code: w.code, name: w.name, prize: p.name, city: w.branch.replace(' filiali', ''), stops: p.stops, glow: p.glow, phase: rand(628) / 100 });
+    });
+  });
+  const order = wins.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = rand(i + 1); const tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+  order.forEach((wi, n) => { wins[wi].lightAt = T.light + (T.lightDur * n) / Math.max(1, wins.length); });
+  const seq = byRegion.map((ws, r) => (ws.length ? r : -1)).filter((r) => r >= 0);
+  let best = 0;
+  seq.forEach((r, i) => { if (byRegion[r].length > byRegion[seq[best]].length) best = i; });
+  const outro = T.reg + seq.length * per;
+  return { F, T, per, wins, seq, byRegion, outro, count: list.length, zoomShot: T.reg + best * per + T.zin + 0.9 * k };
+}
+function mixCam(A, B, e) {
+  const s = Math.exp(Math.log(A.s) + (Math.log(B.s) - Math.log(A.s)) * e);
+  if (Math.abs(B.s - A.s) < 1e-3) return { s, x: A.x + (B.x - A.x) * e, y: A.y + (B.y - A.y) * e };
+  // Зум к неподвижной точке: камера «ныряет» в регион, а не едет вбок
+  const wx = (B.s * B.x - A.s * A.x) / (B.s - A.s), wy = (B.s * B.y - A.s * A.y) / (B.s - A.s);
+  return { s, x: wx - ((wx - A.x) * A.s) / s, y: wy - ((wy - A.y) * A.s) / s };
+}
+function camAt(fx, t) {
+  const { T, per, seq, F } = fx;
+  const O = { s: 1, x: 960, y: 540 };
+  if (t < T.intro) { const e = 1 - Math.pow(1 - clamp01(t / T.intro), 3); return { s: 0.9 + 0.1 * e, x: 960, y: 560 - 20 * e }; }
+  if (t < T.reg || t >= fx.outro) return O;
+  const i = Math.floor((t - T.reg) / per), lt = t - T.reg - i * per;
+  const b = F.blocks[seq[i]], S = 3.2;
+  const Z = { s: S, x: b.cx, y: b.cy - 60 / S };
+  if (lt < T.zin) return mixCam(O, Z, ease4(lt / T.zin));
+  const Zd = { s: S * 1.04, x: Z.x, y: Z.y };
+  if (lt < T.zin + T.hold) return mixCam(Z, Zd, (lt - T.zin) / T.hold);
+  return mixCam(Zd, O, ease4((lt - T.zin - T.hold) / T.zout));
+}
+function titleBlock(ctx, title, sub, stops, a) {
+  const dy = (1 - a) * 14;
+  ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '700 76px ' + FONT;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '-2.5px';
+  const w = ctx.measureText(title).width;
+  ctx.fillStyle = gradFill(ctx, stops, 960 - w / 2, 960 + w / 2);
+  ctx.fillText(title, 960, 128 + dy);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.font = '400 24px ' + FONT; ctx.fillStyle = '#86868B';
+  ctx.fillText(sub, 960, 176 + dy);
+  ctx.globalAlpha = 1;
+}
+function drawCard(ctx, w, X, Y, a) {
+  const W = 290, H = 104;
+  let L = X + 26, Tp = w.j % 2 ? Y + 30 : Y - H - 30;
+  if (L + W > 1890) L = X - 26 - W;
+  if (Tp < 220) Tp = Y + 30;
+  if (Tp + H > 1060) Tp = Y - H - 30;
+  Tp += (1 - a) * 12;
+  ctx.globalAlpha = a;
+  ctx.strokeStyle = rgba(w.glow, 0.7); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(L > X ? L : L + W, Tp > Y ? Tp : Tp + H); ctx.stroke();
+  ctx.fillStyle = 'rgba(22,22,24,0.94)'; ctx.beginPath(); ctx.roundRect(L, Tp, W, H, 20); ctx.fill();
+  ctx.strokeStyle = rgba(w.glow, 0.55); ctx.lineWidth = 1; ctx.stroke();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '700 34px ' + FONT;
+  ctx.fillStyle = gradFill(ctx, w.stops, L + 22, L + 22 + ctx.measureText(w.code).width);
+  ctx.fillText(w.code, L + 22, Tp + 44);
+  ctx.font = '600 19px ' + FONT; ctx.fillStyle = '#F5F5F7'; ctx.fillText(w.name, L + 22, Tp + 72);
+  ctx.font = '400 15px ' + FONT; ctx.fillStyle = '#86868B'; ctx.fillText(w.prize + ', ' + w.city, L + 22, Tp + 92);
+  ctx.globalAlpha = 1;
+}
+function drawFinale(ctx, fx, t, dpr, sprites) {
+  const { F, T, wins, seq, per } = fx;
+  const cam = camAt(fx, t);
+  const s = cam.s, ox = 960 - cam.x * s, oy = 540 - cam.y * s;
+  let regIdx = -1, lt = 0;
+  if (t >= T.reg && t < fx.outro) { const i = Math.floor((t - T.reg) / per); lt = t - T.reg - i * per; regIdx = seq[i]; }
+  const zoomed = clamp01((s - 1) / 0.6);
+  const focusA = regIdx >= 0 ? zoomed : 0;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1920, 1080);
+  // 1. Поле: волна появления слева направо, затем поле приглушается под победителей
+  const front = t < T.intro ? -40 + 2000 * ease4(clamp01(t / T.intro)) : 1e9;
+  const sz = 3.6 * s;
+  ctx.globalAlpha = 1 - 0.45 * smooth(T.light, T.light + 0.9, t);
+  for (let l = 0; l < 4; l++) {
+    const arr = F.byLevel[l];
+    ctx.fillStyle = GRAYS[l]; ctx.beginPath();
+    for (let n = 0; n < arr.length; n++) {
+      const i = arr[n], X = F.xs[i] * s + ox;
+      if (X < -sz || X > 1920 || X > front) continue;
+      const Y = F.ys[i] * s + oy;
+      if (Y < -sz || Y > 1080) continue;
+      ctx.rect(X, Y, sz, sz);
+    }
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // Фокус: всё, кроме текущего вилоята, уходит в тень
+  if (focusA > 0.01) {
+    const b = F.blocks[regIdx];
+    ctx.fillStyle = 'rgba(0,0,0,' + 0.62 * focusA + ')';
+    ctx.beginPath(); ctx.rect(0, 0, 1920, 1080);
+    ctx.rect(b.x0 * s + ox - 10, b.y0 * s + oy - 10, 400 * s + 20, 240 * s + 20);
+    ctx.fill('evenodd');
+  }
+  // 2. Подписи вилоятов на общем плане
+  const labA = (1 - zoomed) * smooth(0.5, 1.3, t);
+  if (labA > 0.01) {
+    ctx.textBaseline = 'alphabetic';
+    F.blocks.forEach((b, r) => {
+      const X = b.x0 * s + ox, Y = b.y0 * s + oy - 12;
+      ctx.globalAlpha = labA;
+      ctx.font = '600 17px ' + FONT; ctx.fillStyle = '#F5F5F7'; ctx.textAlign = 'left'; ctx.fillText(REGIONS[r].name, X, Y);
+      ctx.font = '400 15px ' + FONT; ctx.fillStyle = '#86868B'; ctx.textAlign = 'right'; ctx.fillText(fmt(REGIONS[r].count) + ' chipta', X + 400 * s, Y);
+    });
+    ctx.globalAlpha = 1;
+  }
+  // 3. Победители: свечение и волна от вспышки, потом градиентная клетка
+  ctx.globalCompositeOperation = 'lighter';
+  wins.forEach((w) => {
+    const la = t - w.lightAt; if (la < 0) return;
+    const X = w.x * s + ox, Y = w.y * s + oy;
+    if (X < -300 || X > 2220 || Y < -300 || Y > 1380) return;
+    ctx.globalAlpha = w.region === regIdx ? 1 : 1 - 0.7 * focusA;
+    const pop = la < 0.6 ? 1 + 2.4 * Math.pow(1 - la / 0.6, 2) : 1;
+    const R = Math.max(22, 9 * s) * pop * (1 + 0.12 * Math.sin(t * 2.4 + w.phase));
+    ctx.drawImage(sprites[w.glow], X - R, Y - R, R * 2, R * 2);
+    if (la < 1.3) {
+      ctx.strokeStyle = rgba(w.glow, 0.9 * (1 - la / 1.3)); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(X, Y, (8 + la * 120) * Math.sqrt(s), 0, Math.PI * 2); ctx.stroke();
+    }
+  });
+  ctx.globalCompositeOperation = 'source-over';
+  wins.forEach((w) => {
+    const la = t - w.lightAt; if (la < 0) return;
+    const X = w.x * s + ox, Y = w.y * s + oy;
+    if (X < -60 || X > 1980 || Y < -60 || Y > 1140) return;
+    ctx.globalAlpha = w.region === regIdx ? 1 : 1 - 0.7 * focusA;
+    const c = Math.max(7, 5.4 * s) * (la < 0.6 ? 1 + 0.8 * Math.pow(1 - la / 0.6, 2) : 1);
+    ctx.fillStyle = gradFill(ctx, w.stops, X - c / 2, X + c / 2);
+    ctx.beginPath(); ctx.roundRect(X - c / 2, Y - c / 2, c, c, c * 0.28); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  // 4. Карточки победителей, пока камера держит регион
+  let regA = 0;
+  if (regIdx >= 0) {
+    regA = smooth(T.zin * 0.45, T.zin, lt) * (1 - smooth(T.zin + T.hold, T.zin + T.hold + T.zout * 0.45, lt));
+    const ca = smooth(T.zin, T.zin + 0.35, lt) * (1 - smooth(T.zin + T.hold - 0.2, T.zin + T.hold + 0.05, lt));
+    if (ca > 0.01) wins.forEach((w) => { if (w.region === regIdx) drawCard(ctx, w, w.x * s + ox, w.y * s + oy, ca); });
+  }
+  // 5. Затемнение сверху под заголовок, когда камера внутри региона
+  if (zoomed > 0.01) {
+    const g = ctx.createLinearGradient(0, 0, 0, 250);
+    g.addColorStop(0, 'rgba(0,0,0,' + 0.94 * zoomed + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 250);
+  }
+  // 6. Заголовки
+  const ovA = smooth(0.3, 1.0, t) * (1 - smooth(T.reg - 0.4, T.reg + 0.1, t));
+  if (ovA > 0.01) titleBlock(ctx, '40 000 ta chipta.', '12 viloyat. ' + fx.count + ' ta gʻolib.', WHITE_STOPS, ovA);
+  if (regA > 0.01) titleBlock(ctx, REGIONS[regIdx].name + ' viloyati.', fmt(REGIONS[regIdx].count) + ' ta chipta, ' + fx.byRegion[regIdx].length + ' ta gʻolib', WHITE_STOPS, regA);
+  const outA = smooth(fx.outro + 0.3, fx.outro + 1.1, t);
+  if (outA > 0.01) titleBlock(ctx, 'Yangi yilingiz bilan!', fx.count + ' ta gʻolib. 40 000 ta chipta. 12 viloyat.', AI_STOPS, outA);
+}
+
+function randFaces() { return Array.from({ length: 12 }, () => ALPHA[Math.floor(Math.random() * ALPHA.length)]); }
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0'); }
+
+class App extends Component {
+  constructor(...args) {
+    super(...args);
+    this.timers = [];
+    // Стабильный ref для canvas финала: при монтировании запускает анимацию, при снятии останавливает
+    this.setCanvas = (el) => { this.stopFinale(); this.canvas = el; if (el) this.startFinale(); };
+    const drums = [0, 1, 2, 3, 4].map(() => ({ rot: 0, front: 0, faces: randFaces() }));
+    const freeze = this.props.freeze;
+    if (freeze === 'drawing' || freeze === 'won' || freeze === 'finale' || freeze === 'finaleZoom') {
+      // Замороженный кадр для холста: ничего не сохраняет и не реагирует на клики
+      this.frozen = true;
+      const isFinale = freeze === 'finale' || freeze === 'finaleZoom';
+      const base = seedWinners();
+      const cur = { ...makePerson(seeded(31), new Set(base.map((w) => w.code))), prizeId: 'tv', ord: 3, drawNo: base.length + 1, revealed: freeze !== 'drawing' };
+      drums.forEach((d, i) => { d.faces[0] = cur.code[i]; });
+      this.state = { winners: base.concat([cur]), selectedId: 'tv', phase: isFinale ? 'finale' : freeze, settled: freeze === 'drawing' ? 3 : 5, drums, armed: null };
+      return;
+    }
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+    const winners = saved && Array.isArray(saved.winners) ? saved.winners.map((w) => ({ ...w, revealed: true })) : seedWinners();
+    this.state = { winners, selectedId: (saved && saved.selectedId) || 'tv', phase: 'ready', settled: 0, drums, armed: null };
+  }
+  componentDidMount() {
+    this.findCanvas();
+    if (window.matchMedia) {
+      this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.onMq = () => { if (this.canvas) this.startFinale(); };
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+    }
+  }
+  componentDidUpdate() { this.findCanvas(); }
+  componentWillUnmount() {
+    this.clearTimers(); clearTimeout(this.armTimer); this.stopFinale();
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+  }
+  // Запасной путь, если среда не передала ref: находим canvas финала сами
+  findCanvas() {
+    if (this.state.phase !== 'finale' || this.canvas || typeof document === 'undefined') return;
+    const el = document.querySelector('canvas[data-finale]');
+    if (el) this.setCanvas(el);
+  }
+  finaleWinners() {
+    const real = this.state.winners.filter((w) => w.revealed);
+    if (this.props.finaleDemo === false) return real;
+    // Демо: добираем до 30 победителей, ровно распределяя по вилоятам и оставшимся призам
+    const out = real.slice();
+    const used = new Set(out.map((w) => w.code));
+    const rand = seeded(777);
+    const perRegion = Array(12).fill(0);
+    out.forEach((w) => { perRegion[regionOf(w)]++; });
+    PRIZES.forEach((p) => {
+      for (let i = this.given(p.id, real); i < p.qty; i++) {
+        let r = 0;
+        for (let q = 1; q < 12; q++) if (perRegion[q] < perRegion[r]) r = q;
+        const opts = BRANCH.filter((b) => b[1] === r);
+        const b = opts[rand(opts.length)];
+        out.push({ ...makePerson(rand, used), branch: b[0] + ' filiali', region: r, prizeId: p.id, revealed: true });
+        perRegion[r]++;
+      }
+    });
+    return out;
+  }
+  startFinale() {
+    const el = this.canvas;
+    if (!el) return;
+    this.stopFinale();
+    const tok = this.finaleTok;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    el.width = 1920 * dpr; el.height = 1080 * dpr;
+    const ctx = el.getContext('2d');
+    const fx = makeFinale(this.finaleWinners(), Number(this.props.finaleSpeed ?? 1));
+    const sprites = {};
+    PRIZES.forEach((p) => { sprites[p.glow] = glowSprite(p.glow); });
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fixed = null;
+    if (this.props.freeze === 'finale') fixed = fx.T.light + fx.T.lightDur + 0.35;
+    else if (this.props.freeze === 'finaleZoom') fixed = fx.zoomShot;
+    else if (reduce) fixed = fx.outro + 1.5; // без движения: сразу итоговый кадр
+    const run = () => {
+      if (tok !== this.finaleTok || this.canvas !== el) return;
+      if (fixed !== null) { drawFinale(ctx, fx, fixed, dpr, sprites); return; }
+      const t0 = performance.now();
+      const tick = (now) => {
+        if (tok !== this.finaleTok) return;
+        drawFinale(ctx, fx, (now - t0) / 1000, dpr, sprites);
+        this.raf = requestAnimationFrame(tick);
+      };
+      this.raf = requestAnimationFrame(tick);
+    };
+    const f = typeof document !== 'undefined' ? document.fonts : null;
+    if (f && f.load) Promise.all([f.load('700 76px Inter'), f.load('600 19px Inter'), f.load('400 15px Inter')]).then(run, run);
+    else run();
+  }
+  stopFinale() { this.finaleTok = (this.finaleTok || 0) + 1; if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; }
+  openFinale() {
+    if (this.frozen || this.state.phase === 'drawing') return;
+    this.clearTimers();
+    this.setState({ phase: 'finale', armed: null });
+  }
+  closeFinale() {
+    if (this.frozen) return;
+    this.stopFinale(); this.canvas = null;
+    this.setState({ phase: 'ready', settled: 0 });
+  }
+  clearTimers() { this.timers.forEach((t) => clearTimeout(t)); this.timers = []; }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  save(winners, selectedId) { if (this.frozen) return; try { localStorage.setItem(KEY, JSON.stringify({ winners, selectedId })); } catch (e) { /* хранилище недоступно */ } }
+  poolSize() { return Math.max(10, Number(this.props.poolSize ?? 48213)); }
+  // Барабаны останавливаются по очереди; последний держит паузу дольше
+  durMs(i) { const per = Math.max(0.5, Number(this.props.revealSeconds ?? 1.1)) * 1000; return Math.round(2200 + i * per + (i === 4 ? per : 0)); }
+  given(id, winners) { return (winners || this.state.winners).filter((w) => w.prizeId === id).length; }
+
+  pick(id) {
+    if (this.frozen || this.state.phase === 'drawing') return;
+    this.setState({ selectedId: id, phase: 'ready', settled: 0, armed: null });
+    this.save(this.state.winners, id);
+  }
+  step(dir) {
+    const i = PRIZES.findIndex((p) => p.id === this.state.selectedId);
+    const j = Math.max(0, Math.min(PRIZES.length - 1, i + dir));
+    if (j !== i) this.pick(PRIZES[j].id);
+  }
+  start() {
+    const { winners, selectedId, phase } = this.state;
+    if (this.frozen || phase === 'drawing') return;
+    const prize = PRIZES.find((p) => p.id === selectedId);
+    if (!prize) return;
+    const given = this.given(prize.id);
+    if (given >= prize.qty || this.poolSize() - winners.length <= 0) return;
+    // Результат фиксируется в момент нажатия; барабаны только раскрывают его
+    const winner = { ...makePerson(cryptoInt, new Set(winners.map((w) => w.code))), prizeId: prize.id, ord: given + 1, drawNo: winners.length + 1, revealed: false };
+    const next = winners.concat([winner]);
+    // Каждый барабан докручивается на полоборота + N оборотов: целевая грань напротив текущей
+    const drums = this.state.drums.map((d, i) => {
+      const target = (d.front + 6) % 12;
+      const faces = randFaces();
+      faces[target] = winner.code[i];
+      return { rot: d.rot - ((3 + i) * 360 + 180), front: target, faces };
+    });
+    this.clearTimers();
+    this.setState({ winners: next, phase: 'drawing', settled: 0, drums, armed: null });
+    this.save(next, selectedId);
+    for (let i = 0; i < 5; i++) { const k = i + 1; this.later(() => this.setState({ settled: k }), this.durMs(i) + 60); }
+    this.later(() => {
+      const ws = this.state.winners.map((w) => (w.code === winner.code ? { ...w, revealed: true } : w));
+      this.setState({ winners: ws, phase: 'won' });
+      this.save(ws, this.state.selectedId);
+    }, this.durMs(4) + 700);
+  }
+  afterPrize() {
+    if (this.frozen) return;
+    const nextPrize = PRIZES.find((p) => this.given(p.id) < p.qty);
+    const id = nextPrize ? nextPrize.id : this.state.selectedId;
+    this.setState({ phase: 'ready', selectedId: id, settled: 0, armed: null });
+    this.save(this.state.winners, id);
+  }
+  arm(kind) {
+    if (this.frozen) return;
+    clearTimeout(this.armTimer);
+    this.setState({ armed: kind });
+    this.armTimer = setTimeout(() => this.setState({ armed: null }), 4000);
+  }
+  undo() {
+    if (this.state.phase !== 'won') return;
+    if (this.state.armed !== 'undo') { this.arm('undo'); return; }
+    const ws = this.state.winners.slice(0, -1);
+    this.setState({ winners: ws, phase: 'ready', settled: 0, armed: null });
+    this.save(ws, this.state.selectedId);
+  }
+  reset() {
+    if (this.state.phase === 'drawing') return;
+    if (this.state.armed !== 'reset') { this.arm('reset'); return; }
+    const ws = seedWinners();
+    this.setState({ winners: ws, selectedId: 'tv', phase: 'ready', settled: 0, armed: null });
+    this.save(ws, 'tv');
+  }
+
+  renderVals() {
+    const s = this.state;
+    const drawing = s.phase === 'drawing';
+    const won = s.phase === 'won';
+    const stage = drawing || won;
+    const givenBy = {};
+    s.winners.forEach((w) => { givenBy[w.prizeId] = (givenBy[w.prizeId] || 0) + 1; });
+    const current = stage ? s.winners[s.winners.length - 1] : null;
+    const left = TOTAL - s.winners.length;
+    const allDone = left <= 0 && !stage;
+    const activeIdx = Math.max(0, PRIZES.findIndex((p) => p.id === s.selectedId));
+    const prize = PRIZES[activeIdx];
+    const prizeLeft = prize.qty - (givenBy[prize.id] || 0);
+    const canStart = !allDone && s.phase === 'ready' && prizeLeft > 0;
+    const poolLeft = this.poolSize() - s.winners.length;
+
+    let title = prize.name + '.';
+    let grad = prize.grad;
+    let sub = prize.qty + ' tadan ' + prizeLeft + ' tasi qoldi';
+    let subColor = '#86868B';
+    let caption = 'Natija tugma bosilgan zahoti qayd etiladi';
+    if (allDone) { title = 'Hammasi oʻynaldi.'; grad = WHITE; sub = 'Yangi yilingiz bilan! ' + TOTAL + ' ta gʻolib'; caption = 'Ishtirokingiz uchun rahmat'; }
+    else if (drawing) { sub = Math.min(s.settled + 1, 5) + '-belgi aniqlanmoqda'; subColor = '#F5F5F7'; }
+    else if (won) { sub = prize.qty + ' tadan ' + current.ord + '-si. Tabriklaymiz!'; subColor = '#F5F5F7'; }
+    else if (prizeLeft <= 0) { sub = 'Hammasi oʻynaldi'; caption = 'Boshqa sovrinni tanlang'; }
+
+    const cards = PRIZES.map((p, i) => {
+      const d = i - activeIdx;
+      const ad = Math.abs(d);
+      const sg = Math.sign(d);
+      const rem = p.qty - (givenBy[p.id] || 0);
+      const x = d === 0 ? 0 : sg * (340 + (ad - 1) * 190);
+      const z = d === 0 ? 70 : -150 - (ad - 1) * 90;
+      const ry = d === 0 ? 0 : -sg * 55;
+      return {
+        name: p.name, count: rem > 0 ? p.qty + ' tadan ' + rem + ' ta qoldi' : 'Hammasi oʻynaldi',
+        label: p.name + ', ' + (rem > 0 ? rem + ' ta qoldi' : 'tugadi'), active: d === 0,
+        tf: 'translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + ry + 'deg)',
+        op: ad > 2 ? 0 : 1 - ad * 0.15,
+        filter: rem <= 0 ? 'grayscale(1) brightness(.5)' : d === 0 ? 'none' : 'brightness(.7)',
+        pick: () => this.pick(p.id),
+        isTv: p.id === 'tv', isFridge: p.id === 'fridge', isWasher: p.id === 'washer', isGold: p.id === 'gold', isVacuum: p.id === 'vacuum'
+      };
+    });
+    const dots = PRIZES.map((p, i) => ({
+      pick: () => this.pick(p.id), label: p.name,
+      bw: i === activeIdx ? '44px' : '24px', w: i === activeIdx ? '30px' : '8px',
+      bg: i === activeIdx ? '#F5F5F7' : 'rgba(255,255,255,.35)'
+    }));
+
+    const frozenSpin = this.frozen && drawing;
+    const drums = s.drums.map((d, i) => {
+      const locked = won || (drawing && i < s.settled);
+      return {
+        tf: 'translateZ(-' + R + 'px) rotateX(' + d.rot + 'deg)',
+        dur: this.durMs(i) + 'ms',
+        loop: frozenSpin && !locked ? 'loop' : '',
+        cylOp: locked ? 0 : 1, locked, ch: d.faces[d.front],
+        faces: d.faces.map((ch, j) => ({ ch, tf: 'rotateX(' + j * 30 + 'deg) translateZ(' + R + 'px)' }))
+      };
+    });
+
+    const revealed = s.winners.filter((w) => w.revealed);
+    const ledger = revealed.slice().reverse().map((w, i) => {
+      const p = PRIZES.find((x) => x.id === w.prizeId) || PRIZES[0];
+      const hot = won && i === 0;
+      return {
+        code: w.code, name: w.name, meta: p.name + ', ' + w.branch.replace(' filiali', ''), color: p.glow,
+        border: hot ? p.glow : 'rgba(255,255,255,.08)', shadow: hot ? '0 0 44px ' + p.glow + '66' : 'none'
+      };
+    });
+
+    let primaryLabel = 'Keyingisini oʻynash';
+    let primaryAction = () => this.start();
+    if (won && prizeLeft <= 0) {
+      primaryLabel = left > 0 ? 'Keyingi sovringa oʻtish' : 'Yakuniy namoyish';
+      primaryAction = left > 0 ? () => this.afterPrize() : () => this.openFinale();
+    }
+    const words = (won && current ? current.name : '').split(' ').filter(Boolean);
+
+    return {
+      poolText: fmt(poolLeft) + ' ta chipta',
+      ambient: PRIZES.map((p, i) => ({ glow: p.glow, op: allDone ? 0 : i === activeIdx ? (stage ? 1 : 0.75) : 0 })),
+      title, grad, sub, subColor,
+      cards, dots, cfOp: stage ? 0 : 1, cfTf: stage ? 'translateY(70px) scale(.88)' : 'none', ctrlTf: stage ? 'translateY(40px)' : 'none', cfPointer: stage ? 'none' : 'auto',
+      prev: () => this.step(-1), next: () => this.step(1), start: () => this.start(), canStart, caption, glowSoft: prize.glow + '55',
+      drums, drumOp: stage ? 1 : 0, drumTf: won ? 'translateY(-50px) scale(.86)' : stage ? 'none' : 'scale(.92)',
+      isWon: won, nameWords: words.map((w, i) => ({ w, delay: (0.12 + i * 0.16) + 's' })),
+      winner: won && current ? current : { phone: '', branch: '' },
+      primaryLabel, primaryAction, undo: () => this.undo(), undoLabel: s.armed === 'undo' ? 'Tasdiqlash uchun yana bosing' : 'Natijani bekor qilish',
+      ledgerCount: revealed.length + ' / ' + TOTAL, noWinners: revealed.length === 0, ledger,
+      leftText: TOTAL - revealed.length > 0 ? (TOTAL - revealed.length) + ' ta sovrin qoldi' : 'Hammasi oʻynaldi',
+      reset: () => this.reset(), resetLabel: s.armed === 'reset' ? 'Tasdiqlash uchun yana bosing' : 'Demo holatiga qaytarish',
+      edgeOp: drawing ? 1 : won ? 0.55 : 0, edgePlay: stage ? 'running' : 'paused',
+      isFinale: s.phase === 'finale', setCanvas: this.setCanvas, finaleControls: !this.frozen,
+      openFinale: () => this.openFinale(), closeFinale: () => this.closeFinale(), replayFinale: () => this.startFinale(),
+      finaleDisabled: drawing
+    };
+  }
+}
+
+App.prototype.render = function () {
+  const v = this.renderVals();
+  return html`<div style="position:relative;width:1920px;height:1080px;background:#000;color:#F5F5F7;font-family:'Inter',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased">
+
+  ${(v.ambient).map((a) => html`
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:900px;background:radial-gradient(ellipse 46% 50% at 50% 50%, ${a.glow}38, transparent 72%);opacity:${a.op};transition:opacity 1.2s ease;pointer-events:none"></div>
+  `)}
+
+  <header style="position:relative;height:72px;box-sizing:border-box;padding:0 64px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:baseline;gap:12px">
+      <span style="font-size:20px;font-weight:600;letter-spacing:-0.01em">Yangi yil aksiyasi</span>
+      <span style="font-size:18px;color:#86868B">2027</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:32px;font-size:17px;color:#86868B">
+      <span>${v.poolText}</span>
+      <span>21-dekabr, 12:00</span>
+      <span style="display:flex;align-items:center;gap:8px;color:#F5F5F7;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#FF375F;box-shadow:0 0 12px #FF375F"></span>Jonli efir</span>
+    </div>
+  </header>
+
+  <main style="position:relative;height:768px">
+
+    <div style="position:absolute;left:0;right:0;top:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+      <h1 class="gt" style="margin:0;padding:0 12px;font-size:96px;line-height:1.05;font-weight:700;letter-spacing:-0.035em;background-image:${v.grad}">${v.title}</h1>
+      <p style="margin:0;font-size:26px;letter-spacing:-0.01em;color:${v.subColor}">${v.sub}</p>
+    </div>
+
+    <div class="tr" style="position:absolute;left:0;right:0;top:192px;height:420px;opacity:${v.cfOp};transform:${v.cfTf};pointer-events:${v.cfPointer}">
+      <div style="position:absolute;inset:0;perspective:1500px;display:flex;justify-content:center;align-items:center">
+        <div style="position:relative;width:340px;height:400px;transform-style:preserve-3d">
+          ${(v.cards).map((c) => html`
+            <button class="cfcard cf" onClick=${c.pick} aria-label=${c.label} aria-pressed=${c.active} style="position:absolute;left:0;top:0;width:340px;height:400px;box-sizing:border-box;padding:18px 0 0;border-radius:28px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#1E1E21 0%,#0B0B0C 100%);color:#F5F5F7;display:flex;flex-direction:column;align-items:center;overflow:hidden;transform:${c.tf};opacity:${c.op};filter:${c.filter}">
+              <span style="display:block;width:340px;height:272px">
+                ${c.isTv ? html`
+                  <svg viewBox="0 0 300 240" width="340" height="272" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="tvBz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A3C"></stop><stop offset="1" stop-color="#151517"></stop></linearGradient>
+                      <radialGradient id="tvA" cx="28%" cy="30%" r="80%"><stop offset="0" stop-color="#9BE7FF"></stop><stop offset=".4" stop-color="#0A84FF"></stop><stop offset="1" stop-color="#140F3C"></stop></radialGradient>
+                      <radialGradient id="tvB" cx="80%" cy="85%" r="60%"><stop offset="0" stop-color="#BF5AF2"></stop><stop offset="1" stop-color="#BF5AF2" stop-opacity="0"></stop></radialGradient>
+                      <linearGradient id="tvSt" x1="0" x2="1"><stop offset="0" stop-color="#6E6E73"></stop><stop offset=".5" stop-color="#E5E5EA"></stop><stop offset="1" stop-color="#6E6E73"></stop></linearGradient>
+                    </defs>
+                    <ellipse cx="150" cy="222" rx="96" ry="6" fill="#000" opacity=".7"></ellipse>
+                    <rect x="18" y="26" width="264" height="156" rx="9" fill="url(#tvBz)"></rect>
+                    <rect x="23" y="31" width="254" height="146" rx="5" fill="url(#tvA)"></rect>
+                    <rect x="23" y="31" width="254" height="146" rx="5" fill="url(#tvB)"></rect>
+                    <path d="M23 128 C 90 92, 160 160, 277 104 L277 172 Q277 177 272 177 L28 177 Q23 177 23 172 Z" fill="#fff" opacity=".1"></path>
+                    <path d="M23 150 C 110 120, 170 175, 277 140 L277 172 Q277 177 272 177 L28 177 Q23 177 23 172 Z" fill="#fff" opacity=".08"></path>
+                    <path d="M23 36 Q23 31 28 31 L140 31 L74 177 L28 177 Q23 177 23 172 Z" fill="#fff" opacity=".06"></path>
+                    <path d="M122 182 L178 182 L174 213 L126 213 Z" fill="url(#tvSt)"></path>
+                    <rect x="94" y="211" width="112" height="7" rx="3.5" fill="url(#tvSt)"></rect>
+                  </svg>
+                ` : null}
+                ${c.isFridge ? html`
+                  <svg viewBox="0 0 300 240" width="340" height="272" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="frB" x1="0" x2="1"><stop offset="0" stop-color="#6E6E73"></stop><stop offset=".16" stop-color="#D1D1D6"></stop><stop offset=".5" stop-color="#F5F5F7"></stop><stop offset=".84" stop-color="#C7C7CC"></stop><stop offset="1" stop-color="#636366"></stop></linearGradient>
+                      <linearGradient id="frH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48484A"></stop><stop offset="1" stop-color="#1C1C1E"></stop></linearGradient>
+                    </defs>
+                    <ellipse cx="150" cy="230" rx="76" ry="5" fill="#000" opacity=".7"></ellipse>
+                    <rect x="90" y="6" width="120" height="220" rx="13" fill="url(#frB)"></rect>
+                    <rect x="90" y="84" width="120" height="2" fill="#48484A" opacity=".7"></rect>
+                    <rect x="103" y="26" width="5" height="44" rx="2.5" fill="url(#frH)"></rect>
+                    <rect x="103" y="98" width="5" height="78" rx="2.5" fill="url(#frH)"></rect>
+                    <rect x="166" y="22" width="30" height="16" rx="4" fill="#1C1C1E"></rect>
+                    <rect x="171" y="27" width="12" height="6" rx="1.5" fill="#64D2FF"></rect>
+                    <rect x="98" y="218" width="104" height="6" rx="2" fill="#2C2C2E"></rect>
+                    <rect x="128" y="6" width="14" height="212" fill="#fff" opacity=".18"></rect>
+                  </svg>
+                ` : null}
+                ${c.isWasher ? html`
+                  <svg viewBox="0 0 300 240" width="340" height="272" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="waB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F5F7"></stop><stop offset="1" stop-color="#AEAEB2"></stop></linearGradient>
+                      <radialGradient id="waG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#B5FFF1"></stop><stop offset=".35" stop-color="#30D5C8"></stop><stop offset=".75" stop-color="#0B4F55"></stop><stop offset="1" stop-color="#03161A"></stop></radialGradient>
+                      <linearGradient id="waR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".5" stop-color="#8E8E93"></stop><stop offset="1" stop-color="#E5E5EA"></stop></linearGradient>
+                    </defs>
+                    <ellipse cx="150" cy="230" rx="86" ry="5" fill="#000" opacity=".7"></ellipse>
+                    <rect x="70" y="14" width="160" height="212" rx="18" fill="url(#waB)"></rect>
+                    <rect x="70" y="56" width="160" height="1.5" fill="#8E8E93" opacity=".6"></rect>
+                    <rect x="86" y="26" width="48" height="18" rx="5" fill="#1C1C1E"></rect>
+                    <rect x="92" y="32" width="20" height="6" rx="1.5" fill="#30D5C8"></rect>
+                    <circle cx="202" cy="35" r="11" fill="url(#waR)"></circle>
+                    <circle cx="202" cy="35" r="5" fill="#C7C7CC"></circle>
+                    <circle cx="150" cy="140" r="60" fill="url(#waR)"></circle>
+                    <circle cx="150" cy="140" r="50" fill="url(#waG)"></circle>
+                    <path d="M116 116 A 42 42 0 0 1 168 100" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"></path>
+                  </svg>
+                ` : null}
+                ${c.isGold ? html`
+                  <svg viewBox="0 0 300 240" width="340" height="272" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="goB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4CC"></stop><stop offset=".3" stop-color="#FFC24A"></stop><stop offset=".62" stop-color="#A86A12"></stop><stop offset="1" stop-color="#FFE08A"></stop></linearGradient>
+                      <linearGradient id="goG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".5" stop-color="#D9F2FF"></stop><stop offset="1" stop-color="#8FD3FF"></stop></linearGradient>
+                    </defs>
+                    <ellipse cx="150" cy="226" rx="74" ry="5" fill="#000" opacity=".7"></ellipse>
+                    <ellipse cx="150" cy="150" rx="70" ry="64" fill="none" stroke="url(#goB)" stroke-width="17"></ellipse>
+                    <ellipse cx="150" cy="150" rx="61" ry="55" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"></ellipse>
+                    <path d="M132 84 L168 84 L160 97 L140 97 Z" fill="url(#goB)"></path>
+                    <path d="M122 66 L135 50 L165 50 L178 66 L150 98 Z" fill="url(#goG)"></path>
+                    <path d="M122 66 H178 M135 50 L143 66 L150 98 L157 66 L165 50 M143 66 L150 50 L157 66" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" fill="none"></path>
+                    <path d="M200 44 l3.5 10 l10 3.5 l-10 3.5 l-3.5 10 l-3.5 -10 l-10 -3.5 l10 -3.5 Z" fill="#fff"></path>
+                    <path d="M96 70 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z" fill="#FFE08A"></path>
+                  </svg>
+                ` : null}
+                ${c.isVacuum ? html`
+                  <svg viewBox="0 0 300 240" width="340" height="272" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="vaT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48484A"></stop><stop offset="1" stop-color="#0E0E10"></stop></linearGradient>
+                      <linearGradient id="vaS" x1="0" x2="1"><stop offset="0" stop-color="#1C1C1E"></stop><stop offset=".5" stop-color="#4A4A4E"></stop><stop offset="1" stop-color="#1C1C1E"></stop></linearGradient>
+                      <linearGradient id="vaL" x1="0" x2="1"><stop offset="0" stop-color="#FF375F"></stop><stop offset="1" stop-color="#BF5AF2"></stop></linearGradient>
+                    </defs>
+                    <ellipse cx="150" cy="196" rx="124" ry="14" fill="#000" opacity=".7"></ellipse>
+                    <path d="M40 132 v30 a110 40 0 0 0 220 0 v-30 Z" fill="url(#vaS)"></path>
+                    <ellipse cx="150" cy="132" rx="110" ry="40" fill="url(#vaT)"></ellipse>
+                    <ellipse cx="150" cy="132" rx="110" ry="40" fill="none" stroke="#fff" stroke-opacity=".2"></ellipse>
+                    <path d="M58 150 a96 30 0 0 0 184 0" stroke="url(#vaL)" stroke-width="3" fill="none" stroke-linecap="round"></path>
+                    <path d="M124 122 v-12 a26 10 0 0 1 52 0 v12 Z" fill="#3A3A3C"></path>
+                    <ellipse cx="150" cy="122" rx="26" ry="10" fill="#2C2C2E"></ellipse>
+                    <ellipse cx="150" cy="110" rx="26" ry="10" fill="#636366"></ellipse>
+                    <ellipse cx="150" cy="108" rx="14" ry="5" fill="#8E8E93" opacity=".6"></ellipse>
+                  </svg>
+                ` : null}
+              </span>
+              <span style="font-size:24px;font-weight:600;letter-spacing:-0.01em">${c.name}</span>
+              <span style="margin-top:6px;font-size:17px;color:#86868B">${c.count}</span>
+            </button>
+          `)}
+        </div>
+      </div>
+    </div>
+
+    <div class="tr" style="position:absolute;left:0;right:0;top:662px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:${v.cfOp};transform:${v.ctrlTf};pointer-events:${v.cfPointer}">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="height:60px;box-sizing:border-box;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center">
+          <button onClick=${v.prev} aria-label="Oldingi sovrin" style="width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#F5F5F7;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7l7 7"></path></svg></button>
+          ${(v.dots).map((t) => html`
+            <button onClick=${t.pick} aria-label=${t.label} style="width:${t.bw};height:44px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;transition:width .4s ease"><span style="display:block;width:${t.w};height:8px;border-radius:4px;background:${t.bg};transition:width .4s ease,background .4s ease"></span></button>
+          `)}
+          <button onClick=${v.next} aria-label="Keyingi sovrin" style="width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#F5F5F7;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7l-7 7"></path></svg></button>
+        </div>
+        ${v.canStart ? html`
+          <button onClick=${v.start} style="height:60px;padding:0 40px;border:0;border-radius:999px;background:#F5F5F7;color:#000;font-size:22px;font-weight:600;letter-spacing:-0.01em;box-shadow:0 0 56px ${v.glowSoft}">Oʻyinni boshlash</button>
+        ` : null}
+      </div>
+      <span style="font-size:16px;color:#86868B">${v.caption}</span>
+    </div>
+
+    <div class="tr" style="position:absolute;left:0;right:0;top:176px;height:420px;display:flex;justify-content:center;opacity:${v.drumOp};transform:${v.drumTf};pointer-events:none" aria-label="Chipta kodi">
+      <div style="position:relative;display:flex;gap:20px">
+        <div style="position:absolute;left:-26px;right:-26px;top:135px;height:150px;box-sizing:border-box;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)"></div>
+        ${(v.drums).map((d) => html`
+          <div class="win" style="position:relative;width:150px;height:420px">
+            <div style="position:absolute;inset:0;perspective:900px;opacity:${d.cylOp};transition:opacity .35s ease">
+              <div class="cyl ${d.loop}" style="position:absolute;left:0;top:135px;width:150px;height:150px;transform-style:preserve-3d;transform:${d.tf};transition-duration:${d.dur}">
+                ${(d.faces).map((f) => html`
+                  <div class="face" style="position:absolute;left:0;top:0;width:150px;height:150px;transform:${f.tf};font-size:128px;font-weight:700;line-height:150px;text-align:center;color:#F5F5F7">${f.ch}</div>
+                `)}
+              </div>
+            </div>
+            ${d.locked ? html`
+              <div class="lock gt" style="position:absolute;left:0;top:135px;width:150px;height:150px;font-size:128px;font-weight:700;line-height:150px;text-align:center;background-image:${v.grad}">${d.ch}</div>
+            ` : null}
+          </div>
+        `)}
+      </div>
+    </div>
+
+    ${v.isWon ? html`
+      <div style="position:absolute;left:0;right:0;top:432px;display:flex;flex-direction:column;align-items:center;text-align:center" aria-live="polite">
+        <div style="display:flex;gap:26px;justify-content:center">
+          ${(v.nameWords).map((n) => html`
+            <span class="blurin" style="font-size:88px;line-height:1.05;font-weight:700;letter-spacing:-0.035em;animation-delay:${n.delay}">${n.w}</span>
+          `)}
+        </div>
+        <div class="blurin" style="margin-top:14px;display:flex;gap:32px;font-size:26px;color:#86868B;animation-delay:.55s"><span>${v.winner.phone}</span><span>${v.winner.branch}</span></div>
+        <div class="blurin" style="margin-top:34px;display:flex;gap:14px;animation-delay:.85s">
+          <button onClick=${v.primaryAction} style="height:60px;padding:0 40px;border:0;border-radius:999px;background:#F5F5F7;color:#000;font-size:22px;font-weight:600;letter-spacing:-0.01em">${v.primaryLabel}</button>
+          <button onClick=${v.undo} style="height:60px;padding:0 32px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#F5F5F7;font-size:20px;font-weight:500">${v.undoLabel}</button>
+        </div>
+      </div>
+    ` : null}
+  </main>
+
+  <section style="position:relative;height:240px;box-sizing:border-box;padding:18px 0 30px 64px" aria-label="Gʻoliblar">
+    <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding-right:64px;margin-bottom:14px">
+      <div style="display:flex;align-items:baseline;gap:14px">
+        <h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.02em">Gʻoliblar</h2>
+        <span style="font-size:20px;color:#86868B">${v.ledgerCount}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:28px;font-size:16px;color:#86868B">
+        <span>${v.leftText}</span>
+        <button onClick=${v.reset} style="min-height:44px;padding:0;border:0;background:transparent;color:#86868B;font-size:16px;text-decoration:underline;text-underline-offset:4px">${v.resetLabel}</button>
+        <button onClick=${v.openFinale} disabled=${v.finaleDisabled} style="height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#F5F5F7;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>Yakuniy namoyish</button>
+      </div>
+    </div>
+    <div class="rows" style="display:flex;gap:16px;overflow:hidden">
+      ${v.noWinners ? html`
+        <div style="height:132px;display:flex;align-items:center;font-size:20px;color:#86868B">Birinchi oʻyindan soʻng gʻoliblar shu yerda chiqadi</div>
+      ` : null}
+      ${(v.ledger).map((r) => html`
+        <div style="flex:none;width:330px;height:132px;box-sizing:border-box;padding:18px 22px;border-radius:24px;background:#161618;border:1px solid ${r.border};box-shadow:${r.shadow};display:flex;flex-direction:column;justify-content:space-between">
+          <span style="font-size:36px;font-weight:700;letter-spacing:.03em;line-height:1;font-variant-numeric:tabular-nums">${r.code}</span>
+          <span style="display:flex;flex-direction:column;gap:3px;min-width:0">
+            <span style="font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name}</span>
+            <span style="display:flex;align-items:center;gap:8px;font-size:15px;color:#86868B;white-space:nowrap;overflow:hidden"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:${r.color}"></span>${r.meta}</span>
+          </span>
+        </div>
+      `)}
+    </div>
+  </section>
+
+  ${v.isFinale ? html`
+    <div style="position:absolute;inset:0;z-index:3;background:#000">
+      <canvas data-finale="1" ref=${v.setCanvas} role="img" aria-label="40 000 ta chipta orasida gʻoliblar, 12 viloyat boʻyicha" style="position:absolute;left:0;top:0;width:1920px;height:1080px"></canvas>
+      ${v.finaleControls ? html`
+        <div style="position:absolute;right:48px;top:36px;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)">
+          <button onClick=${v.replayFinale} style="height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#F5F5F7;font-size:17px;font-weight:500">Qaytadan</button>
+          <button onClick=${v.closeFinale} style="height:44px;padding:0 22px;border:0;border-radius:999px;background:#F5F5F7;color:#000;font-size:17px;font-weight:600">Yopish</button>
+        </div>
+      ` : null}
+    </div>
+  ` : null}
+
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:${v.edgeOp};transition:opacity 1.2s ease">
+    <div style="position:absolute;inset:0;filter:blur(30px)"><div class="edge" style="position:absolute;inset:0;padding:26px;animation-play-state:${v.edgePlay}"></div></div>
+    <div class="edge" style="position:absolute;inset:0;padding:4px;animation-play-state:${v.edgePlay}"></div>
+  </div>
+</div>`;
+};
+
+// Горячие клавиши оператора
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+}
+function handleKey(app, e) {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  const onButton = e.target && e.target.tagName === 'BUTTON';
+  if (k === 'f' || k === 'F') { toggleFullscreen(); return; }
+  if (app.state.phase === 'finale') {
+    if (k === 'Escape') app.closeFinale();
+    if (k === 'r' || k === 'R') app.startFinale();
+    return;
+  }
+  const v = app.renderVals();
+  if ((k === ' ' || k === 'Enter') && !onButton) {
+    e.preventDefault();
+    if (v.isWon) v.primaryAction(); else if (v.canStart) app.start();
+  } else if (k === 'ArrowLeft') app.step(-1);
+  else if (k === 'ArrowRight') app.step(1);
+  else if (k === 'u' || k === 'U') app.undo();
+  else if (k === 'y' || k === 'Y') app.openFinale();
+  else if (/^[1-5]$/.test(k)) app.pick(PRIZES[Number(k) - 1].id);
+}
+const baseMount = App.prototype.componentDidMount;
+const baseUnmount = App.prototype.componentWillUnmount;
+App.prototype.componentDidMount = function () {
+  baseMount.call(this);
+  this.onKey = (e) => handleKey(this, e);
+  window.addEventListener('keydown', this.onKey);
+};
+App.prototype.componentWillUnmount = function () {
+  window.removeEventListener('keydown', this.onKey);
+  baseUnmount.call(this);
+};
+
+// Сцена 1920×1080 вписывается в любой экран без искажений
+const stage = document.getElementById('stage');
+function fit() { stage.style.transform = 'scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')'; }
+addEventListener('resize', fit);
+fit();
+render(html`<${App} ...${CONFIG} />`, stage);
+</script>
+</body>
+</html>

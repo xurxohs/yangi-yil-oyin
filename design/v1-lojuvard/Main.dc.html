@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yangi yil oʻyini — efir ekrani</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Martian+Mono:wdth,wght@75..112.5,100..800&amp;display=swap">
+<style>
+body{margin:0;background:#0E1840}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible{outline:4px solid #FF8A2A;outline-offset:4px}
+.reel{animation:spin .5s linear infinite;filter:blur(1.4px)}
+.wheel:nth-child(2n) .reel{animation-duration:.38s}
+.wheel:nth-child(3n) .reel{animation-duration:.44s}
+@keyframes spin{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.land{animation:land .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes land{from{transform:translateY(-40%)}to{transform:translateY(0)}}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.stamp{animation:stamp .38s cubic-bezier(.3,1.5,.5,1) .15s backwards}
+@keyframes stamp{from{transform:rotate(-6deg) scale(1.7);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.reel,.land,.rise,.stamp{animation:none;filter:none}}
+</style>
+</helmet>
+<div style="width:1920px;height:1080px;display:flex;background:#0E1840;color:#F2EEE3;font-family:'Archivo',sans-serif;overflow:hidden;font-variant-numeric:tabular-nums">
+
+  <div style="width:1440px;display:flex;flex-direction:column">
+
+    <header style="height:96px;flex:none;box-sizing:border-box;padding:0 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26346E">
+      <div style="display:flex;align-items:baseline;gap:16px">
+        <span style="font-size:30px;font-weight:800;font-stretch:88%">Yangi yil aksiyasi</span>
+        <span style="font-size:22px;color:#B8C4EE">2027</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:32px;font-size:22px;color:#B8C4EE">
+        <span>21-dekabr, 12:00</span>
+        <span style="display:flex;align-items:center;gap:10px;color:#F2EEE3;font-weight:600"><span style="width:12px;height:12px;border-radius:50%;background:{{accent}}"></span>Jonli efir</span>
+      </div>
+    </header>
+
+    <main style="flex:1;min-height:0;background:{{field}};box-sizing:border-box;padding:24px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+
+      <div style="height:112px;display:flex;align-items:center;gap:28px">
+        <sc-if value="{{hasPrize}}" hint-placeholder-val="{{true}}">
+          <svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="#F2EEE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{prizeIcon}}"></path></svg>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h1 style="margin:0;font-size:80px;line-height:.95;font-weight:800;font-stretch:80%;letter-spacing:-0.01em">{{prizeTitle}}</h1>
+          <p style="margin:0;font-size:28px;color:#B8C4EE">{{prizeSub}}</p>
+        </div>
+      </div>
+
+      <div style="position:relative;display:flex;background:#F2EEE3;color:#0E1840;border-radius:8px">
+        <div style="width:200px;box-sizing:border-box;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;border-right:3px dashed #C9C1AC">
+          <span style="font-size:22px;color:#46517F">Oʻyin</span>
+          <span style="font-family:'Martian Mono',monospace;font-size:68px;font-weight:700;line-height:1">{{drawNo}}</span>
+          <span style="font-size:22px;color:#46517F">{{drawTotal}}</span>
+        </div>
+        <span style="position:absolute;left:182px;top:-17px;width:34px;height:34px;border-radius:50%;background:{{field}}"></span>
+        <span style="position:absolute;left:182px;bottom:-17px;width:34px;height:34px;border-radius:50%;background:{{field}}"></span>
+        <div style="padding:36px 40px;display:flex;gap:16px" aria-label="Chipta kodi">
+          <sc-for list="{{wheels}}" as="w" hint-placeholder-count="5">
+            <div class="wheel" style="position:relative;width:168px;height:228px;background:#E4DECD;border-radius:6px;overflow:hidden;font-family:'Martian Mono',monospace;font-size:154px;font-weight:700;line-height:228px;text-align:center">
+              <sc-if value="{{w.isSettled}}" hint-placeholder-val="{{false}}"><div class="land">{{w.ch}}</div></sc-if>
+              <sc-if value="{{w.isSpinning}}" hint-placeholder-val="{{false}}">
+                <div class="reel" style="color:#6A739C"><sc-for list="{{w.strip}}" as="c" hint-placeholder-count="8"><div style="height:228px">{{c.ch}}</div></sc-for></div>
+              </sc-if>
+              <sc-if value="{{w.isEmpty}}" hint-placeholder-val="{{true}}"><div style="position:absolute;left:60px;top:111px;width:48px;height:6px;border-radius:3px;background:#C9C1AC"></div></sc-if>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:8px;background:{{w.bar}}"></div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{isWon}}" hint-placeholder-val="{{false}}">
+          <span class="stamp" style="position:absolute;top:-30px;right:-34px;transform:rotate(-6deg);background:{{accent}};color:#0E1840;font-size:30px;font-weight:800;font-stretch:90%;padding:12px 22px;border-radius:6px">Yutuqli chipta</span>
+        </sc-if>
+      </div>
+
+      <div style="height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center" aria-live="polite">
+        <sc-if value="{{isWon}}" hint-placeholder-val="{{false}}">
+          <div class="rise" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <div style="font-size:64px;font-weight:800;font-stretch:88%;line-height:1">{{winner.name}}</div>
+            <div style="display:flex;gap:36px;font-size:28px;color:#B8C4EE"><span>{{winner.phone}}</span><span>{{winner.branch}}</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{showStatus}}" hint-placeholder-val="{{true}}">
+          <p style="margin:0;font-size:40px;font-weight:700;color:{{statusColor}}">{{statusText}}</p>
+          <p style="margin:0;font-size:24px;color:#B8C4EE">{{statusSub}}</p>
+        </sc-if>
+      </div>
+
+      <div style="height:72px;display:flex;align-items:center;gap:16px">
+        <sc-if value="{{showPrimary}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{primaryAction}}" disabled="{{primaryDisabled}}" style="height:72px;padding:0 48px;border:0;border-radius:8px;background:{{primaryBg}};color:{{primaryFg}};font-size:30px;font-weight:700">{{primaryLabel}}</button>
+        </sc-if>
+        <sc-if value="{{showUndo}}" hint-placeholder-val="{{false}}">
+          <button onClick="{{undo}}" style="height:72px;padding:0 32px;border:2px solid #8C9BD6;border-radius:8px;background:transparent;color:#F2EEE3;font-size:24px;font-weight:600">{{undoLabel}}</button>
+        </sc-if>
+      </div>
+    </main>
+
+    <nav aria-label="Sovrinlar" style="height:236px;flex:none;box-sizing:border-box;padding:26px 48px 30px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+      <sc-for list="{{prizes}}" as="p" hint-placeholder-count="5">
+        <button onClick="{{p.pick}}" disabled="{{p.disabled}}" aria-pressed="{{p.pressed}}" style="box-sizing:border-box;text-align:left;border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;background:{{p.bg}};color:{{p.fg}};border:{{p.border}}">
+          <span style="width:100%;display:flex;justify-content:space-between;align-items:flex-start">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg>
+            <span style="font-size:22px;font-weight:700">{{p.countText}}</span>
+          </span>
+          <span style="font-size:25px;font-weight:700;font-stretch:90%;line-height:1.1">{{p.name}}</span>
+          <span style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{p.pips}}" as="d" hint-placeholder-count="7"><span style="width:12px;height:12px;border-radius:50%;background:{{d.bg}};box-shadow:{{d.ring}}"></span></sc-for>
+          </span>
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+
+  <aside style="width:480px;flex:none;border-left:1px solid #26346E;display:flex;flex-direction:column">
+    <div style="height:96px;flex:none;box-sizing:border-box;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26346E">
+      <h2 style="margin:0;font-size:30px;font-weight:800;font-stretch:88%">Gʻoliblar</h2>
+      <span style="font-size:22px;color:#B8C4EE">{{ledgerCount}}</span>
+    </div>
+    <div style="flex:1;min-height:0;overflow:auto">
+      <sc-if value="{{noWinners}}" hint-placeholder-val="{{false}}">
+        <div style="padding:40px 36px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:24px;font-weight:700">Hali gʻolib yoʻq</span>
+          <span style="font-size:20px;color:#B8C4EE;line-height:1.4">Birinchi oʻyindan soʻng gʻolib shu yerda chiqadi</span>
+        </div>
+      </sc-if>
+      <sc-for list="{{ledger}}" as="r" hint-placeholder-count="8">
+        <div style="padding:18px 36px;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:20px;align-items:center;background:{{r.bg}};color:{{r.fg}};border-bottom:1px solid #26346E">
+          <div style="font-family:'Martian Mono',monospace;font-size:28px;font-weight:700">{{r.code}}</div>
+          <div style="min-width:0;display:flex;flex-direction:column;gap:4px">
+            <div style="font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</div>
+            <div style="font-size:18px;color:{{r.sub}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.prize}}, {{r.branch}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <footer style="flex:none;padding:14px 36px;border-top:1px solid #26346E;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:18px;color:#B8C4EE">{{leftText}}</span>
+      <button onClick="{{reset}}" style="min-height:44px;padding:0;background:transparent;border:0;color:#B8C4EE;font-size:18px;text-decoration:underline;text-underline-offset:4px">{{resetLabel}}</button>
+    </footer>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF8A2A","options":["#FF8A2A","#FFC233","#FF6B5B"],"section":"Цвет"},"field":{"editor":"color","default":"#1D3AA6","options":["#1D3AA6","#173A80","#0E5A66"],"section":"Цвет"},"revealSeconds":{"editor":"range","default":1.1,"min":0.4,"max":2.5,"step":0.1,"unit":"s","section":"Розыгрыш"},"poolSize":{"editor":"int","default":48213,"min":10,"section":"Розыгрыш"},"freeze":{"editor":null,"tsType":"string"},"$preview":{"width":1920,"height":1080}}'>
+// Демо-логика экрана розыгрыша. В рабочей версии пул билетов грузится из CSV/API.
+const ALPHA = '23456789ACDEFGHJKMNPRTUVWXYZ'; // без 0/O, 1/I/L, 8/B, 5/S, Q
+const ICONS = {
+  ring: 'M36 31a12 12 0 1 1-24 0a12 12 0 1 1 24 0z M18 9l3-5h6l3 5l-6 9z M18 9h12',
+  tv: 'M5 9h38v26H5z M16 42h16 M24 35v7',
+  fridge: 'M12 4h24v40H12z M12 19h24 M17 9v5 M17 24v9',
+  washer: 'M9 4h30v40H9z M9 12h30 M14 8h4 M32 28a8 8 0 1 1-16 0a8 8 0 1 1 16 0z',
+  vacuum: 'M5 41a9 9 0 0 1 9-9h12a9 9 0 0 1 9 9v2H5z M27 32c0-12 4-19 11-23 M35 6l6 6'
+};
+const PRIZES = [
+  { id: 'gold', name: 'Tilla taqinchoq', qty: 10, icon: 'ring' },
+  { id: 'tv', name: 'Televizor', qty: 7, icon: 'tv' },
+  { id: 'fridge', name: 'Sovutkich', qty: 7, icon: 'fridge' },
+  { id: 'washer', name: 'Kir yuvish mashinasi', qty: 3, icon: 'washer' },
+  { id: 'vacuum', name: 'Changyutgich', qty: 3, icon: 'vacuum' }
+];
+const FIRST_M = ['Baxrom', 'Sardor', 'Jasur', 'Otabek', 'Dilshod', 'Bekzod', 'Javohir', 'Aziz', 'Shoxrux', 'Ulugʻbek', 'Akmal', 'Rustam', 'Farrux', 'Sanjar'];
+const FIRST_F = ['Nasiba', 'Dilnoza', 'Gulnora', 'Madina', 'Malika', 'Shahnoza', 'Zarina', 'Feruza', 'Nilufar', 'Kamola', 'Mohira', 'Sevara'];
+const LAST = ['Karimov', 'Rahimov', 'Tursunov', 'Yusupov', 'Ergashev', 'Nazarov', 'Saidov', 'Xolmatov', 'Abdullayev', 'Qodirov', 'Mirzayev', 'Sobirov', 'Joʻrayev', 'Hamidov'];
+const BRANCH = ['Qoʻqon', 'Namangan', 'Samarqand', 'Buxoro', 'Xiva', 'Termiz', 'Nukus', 'Andijon', 'Fargʻona', 'Jizzax', 'Guliston', 'Qarshi', 'Navoiy', 'Chirchiq', 'Urganch', 'Margʻilon', 'Shahrisabz', 'Denov'];
+const KEY = 'yangi-yil-oyin-v1';
+const TOTAL = PRIZES.reduce((a, p) => a + p.qty, 0);
+
+// Честный случайный индекс: crypto + отбрасывание, чтобы не было перекоса по модулю
+function cryptoInt(n) {
+  const lim = Math.floor(4294967296 / n) * n;
+  const a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while (a[0] >= lim);
+  return a[0] % n;
+}
+// Детерминированный генератор только для демо-победителей на старте
+function seeded(a) {
+  return (n) => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return Math.floor((((t ^ (t >>> 14)) >>> 0) / 4294967296) * n);
+  };
+}
+function makePerson(rand, used) {
+  let code;
+  do { code = Array.from({ length: 5 }, () => ALPHA[rand(ALPHA.length)]).join(''); } while (used.has(code));
+  used.add(code);
+  const female = rand(2) === 1;
+  const first = female ? FIRST_F[rand(FIRST_F.length)] : FIRST_M[rand(FIRST_M.length)];
+  const last = LAST[rand(LAST.length)] + (female ? 'a' : '');
+  const tail = String(rand(10000)).padStart(4, '0');
+  return { code, name: last + ' ' + first, phone: '+998 •• ••• ' + tail.slice(0, 2) + ' ' + tail.slice(2), branch: BRANCH[rand(BRANCH.length)] + ' filiali' };
+}
+function seedWinners() {
+  const rand = seeded(2027);
+  const used = new Set();
+  const count = {};
+  return ['washer', 'washer', 'washer', 'vacuum', 'vacuum', 'vacuum', 'tv', 'tv'].map((pid, i) => {
+    count[pid] = (count[pid] || 0) + 1;
+    return { ...makePerson(rand, used), prizeId: pid, ord: count[pid], drawNo: i + 1, revealed: true };
+  });
+}
+// Лента символов для крутящегося колеса: 8 знаков дважды, чтобы цикл был бесшовным
+function makeStrips() {
+  return [0, 1, 2, 3, 4].map(() => {
+    const a = Array.from({ length: 8 }, () => ({ ch: ALPHA[Math.floor(Math.random() * ALPHA.length)] }));
+    return a.concat(a);
+  });
+}
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0'); }
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.timers = [];
+    const freeze = this.props.freeze;
+    if (freeze === 'drawing' || freeze === 'won') {
+      // Замороженный кадр для холста: ничего не сохраняет и не реагирует на клики
+      this.frozen = true;
+      const base = seedWinners();
+      const cur = { ...makePerson(seeded(31), new Set(base.map((w) => w.code))), prizeId: 'tv', ord: 3, drawNo: base.length + 1, revealed: freeze === 'won' };
+      this.state = { winners: base.concat([cur]), selectedId: 'tv', phase: freeze, settled: freeze === 'drawing' ? 3 : 5, strips: makeStrips(), armed: null };
+      return;
+    }
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+    const winners = saved && Array.isArray(saved.winners) ? saved.winners.map((w) => ({ ...w, revealed: true })) : seedWinners();
+    const selectedId = (saved && saved.selectedId) || null;
+    this.state = { winners, selectedId, phase: selectedId ? 'ready' : 'none', settled: 0, strips: [], armed: null };
+  }
+  componentWillUnmount() { this.clearTimers(); clearTimeout(this.armTimer); }
+  clearTimers() { this.timers.forEach((t) => clearTimeout(t)); this.timers = []; }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  save(winners, selectedId) { if (this.frozen) return; try { localStorage.setItem(KEY, JSON.stringify({ winners, selectedId })); } catch (e) { /* хранилище недоступно */ } }
+  poolSize() { return Math.max(10, Number(this.props.poolSize ?? 48213)); }
+
+  pick(id) {
+    if (this.frozen || this.state.phase === 'drawing') return;
+    this.setState({ selectedId: id, phase: 'ready', settled: 0, armed: null });
+    this.save(this.state.winners, id);
+  }
+  start() {
+    const { winners, selectedId, phase } = this.state;
+    if (this.frozen || phase === 'drawing') return;
+    const prize = PRIZES.find((p) => p.id === selectedId);
+    if (!prize) return;
+    const given = winners.filter((w) => w.prizeId === prize.id).length;
+    if (given >= prize.qty || this.poolSize() - winners.length <= 0) return;
+    // Результат фиксируется в момент нажатия; анимация только раскрывает его
+    const winner = { ...makePerson(cryptoInt, new Set(winners.map((w) => w.code))), prizeId: prize.id, ord: given + 1, drawNo: winners.length + 1, revealed: false };
+    const next = winners.concat([winner]);
+    const strips = makeStrips();
+    this.clearTimers();
+    this.setState({ winners: next, phase: 'drawing', settled: 0, strips, armed: null });
+    this.save(next, selectedId);
+    const per = Math.max(0.3, Number(this.props.revealSeconds ?? 1.1)) * 1000;
+    let t = 600;
+    for (let i = 0; i < 5; i++) {
+      t += i === 4 ? per * 1.8 : per;
+      const k = i + 1;
+      this.later(() => this.setState({ settled: k }), t);
+    }
+    this.later(() => {
+      const ws = this.state.winners.map((w) => (w.code === winner.code ? { ...w, revealed: true } : w));
+      this.setState({ winners: ws, phase: 'won' });
+      this.save(ws, this.state.selectedId);
+    }, t + 650);
+  }
+  finishPrize() { if (this.frozen) return; this.setState({ phase: 'none', selectedId: null, settled: 0, armed: null }); this.save(this.state.winners, null); }
+  arm(kind) {
+    if (this.frozen) return;
+    clearTimeout(this.armTimer);
+    this.setState({ armed: kind });
+    this.armTimer = setTimeout(() => this.setState({ armed: null }), 4000);
+  }
+  undo() {
+    if (this.state.phase !== 'won') return;
+    if (this.state.armed !== 'undo') { this.arm('undo'); return; }
+    const ws = this.state.winners.slice(0, -1);
+    this.setState({ winners: ws, phase: 'ready', settled: 0, armed: null });
+    this.save(ws, this.state.selectedId);
+  }
+  reset() {
+    if (this.state.phase === 'drawing') return;
+    if (this.state.armed !== 'reset') { this.arm('reset'); return; }
+    const ws = seedWinners();
+    this.setState({ winners: ws, selectedId: null, phase: 'none', settled: 0, armed: null });
+    this.save(ws, null);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accent ?? '#FF8A2A';
+    const field = this.props.field ?? '#1D3AA6';
+    const givenBy = {};
+    s.winners.forEach((w) => { givenBy[w.prizeId] = (givenBy[w.prizeId] || 0) + 1; });
+    const drawing = s.phase === 'drawing';
+    const won = s.phase === 'won';
+    const current = drawing || won ? s.winners[s.winners.length - 1] : null;
+    const left = TOTAL - s.winners.length;
+    const allDone = left <= 0 && !drawing && !won;
+    const prize = allDone ? null : PRIZES.find((p) => p.id === s.selectedId) || null;
+    const prizeLeft = prize ? prize.qty - (givenBy[prize.id] || 0) : 0;
+    const ready = !!prize && s.phase === 'ready' && prizeLeft > 0;
+    const exhausted = !!prize && s.phase === 'ready' && prizeLeft <= 0;
+    const poolLeft = this.poolSize() - s.winners.length;
+
+    let prizeTitle = 'Sovrinni tanlang';
+    let prizeSub = 'Pastdagi tablodan bosing';
+    let statusText = fmt(poolLeft) + ' ta chipta ishtirok etmoqda';
+    let statusSub = '';
+    let statusColor = '#F2EEE3';
+    if (allDone) {
+      prizeTitle = 'Barcha sovrinlar oʻynaldi';
+      prizeSub = TOTAL + ' ta sovrin, ' + TOTAL + ' ta gʻolib';
+      statusText = 'Yangi yilingiz bilan!';
+      statusSub = 'Ishtirokingiz uchun rahmat';
+    } else if (prize) {
+      prizeTitle = prize.name;
+      const ord = current ? current.ord : (givenBy[prize.id] || 0) + 1;
+      prizeSub = exhausted ? 'Hammasi oʻynaldi' : prize.qty + ' tadan ' + ord + '-si';
+      if (ready) { statusText = fmt(poolLeft) + ' ta chipta ichidan bittasi tanlanadi'; statusSub = 'Natija tugma bosilgan zahoti qayd etiladi'; }
+      if (drawing) { statusText = Math.min(s.settled + 1, 5) + '-belgi aniqlanmoqda'; statusSub = 'Belgilar chapdan oʻngga navbat bilan ochiladi'; statusColor = accent; }
+      if (exhausted) { statusText = 'Bu sovrin tugadi'; statusSub = 'Pastdan boshqa sovrinni tanlang'; }
+    }
+
+    const code = current ? current.code : '';
+    const wheels = [0, 1, 2, 3, 4].map((i) => {
+      const isSettled = won || (drawing && i < s.settled);
+      const isSpinning = drawing && i >= s.settled;
+      return { isSettled, isSpinning, isEmpty: !isSettled && !isSpinning, ch: code[i] || '', strip: s.strips[i] || [], bar: drawing && i === s.settled ? accent : 'transparent' };
+    });
+
+    let primaryLabel = 'Oʻyinni boshlash';
+    let primaryAction = () => this.start();
+    let primaryDisabled = !ready;
+    if (won) {
+      primaryDisabled = false;
+      if (prizeLeft > 0) primaryLabel = 'Keyingisini oʻynash';
+      else { primaryLabel = left > 0 ? 'Boshqa sovrinni tanlash' : 'Yakunlash'; primaryAction = () => this.finishPrize(); }
+    }
+
+    const prizes = PRIZES.map((p) => {
+      const rem = p.qty - (givenBy[p.id] || 0);
+      const sel = p.id === s.selectedId && !allDone;
+      const out = rem <= 0;
+      const filled = sel ? '#0E1840' : '#F2EEE3';
+      const hollow = sel ? '#B5AD98' : out ? '#3A477E' : '#5A66A0';
+      return {
+        name: p.name, icon: ICONS[p.icon], countText: out ? 'Tugadi' : rem + ' qoldi',
+        pips: Array.from({ length: p.qty }, (_, i) => (i < rem ? { bg: filled, ring: 'none' } : { bg: 'transparent', ring: 'inset 0 0 0 2px ' + hollow })),
+        pick: () => this.pick(p.id), disabled: drawing || (out && !sel), pressed: sel,
+        bg: sel ? '#F2EEE3' : out ? 'transparent' : '#16235A',
+        fg: sel ? '#0E1840' : out ? '#8E97C2' : '#F2EEE3',
+        border: sel ? '2px solid #F2EEE3' : out ? '2px dashed #2C3A73' : '2px solid #26346E'
+      };
+    });
+
+    const revealed = s.winners.filter((w) => w.revealed);
+    const ledger = revealed.slice().reverse().map((w, i) => {
+      const hot = won && i === 0;
+      const p = PRIZES.find((x) => x.id === w.prizeId);
+      return { code: w.code, name: w.name, prize: p ? p.name : '', branch: w.branch, bg: hot ? '#F2EEE3' : 'transparent', fg: hot ? '#0E1840' : '#F2EEE3', sub: hot ? '#3D4A7E' : '#B8C4EE' };
+    });
+
+    return {
+      accent, field,
+      hasPrize: !!prize, prizeIcon: prize ? ICONS[prize.icon] : '', prizeTitle, prizeSub,
+      drawNo: current ? current.drawNo : Math.min(s.winners.length + 1, TOTAL), drawTotal: TOTAL + ' tadan',
+      wheels,
+      isWon: won, winner: won && current ? current : { name: '', phone: '', branch: '' },
+      showStatus: !won, statusText, statusSub, statusColor,
+      showPrimary: ready || won, primaryAction, primaryDisabled, primaryLabel,
+      primaryBg: primaryDisabled ? 'rgba(242,238,227,.14)' : accent, primaryFg: primaryDisabled ? '#B8C4EE' : '#0E1840',
+      showUndo: won, undo: () => this.undo(), undoLabel: s.armed === 'undo' ? 'Tasdiqlash uchun yana bosing' : 'Natijani bekor qilish',
+      prizes,
+      ledgerCount: revealed.length + ' / ' + TOTAL, noWinners: revealed.length === 0, ledger,
+      leftText: TOTAL - revealed.length > 0 ? (TOTAL - revealed.length) + ' ta sovrin qoldi' : 'Hammasi oʻynaldi',
+      reset: () => this.reset(), resetLabel: s.armed === 'reset' ? 'Tasdiqlash uchun yana bosing' : 'Demo holatiga qaytarish'
+    };
+  }
+}
+</script>
+</body>
+</html>
